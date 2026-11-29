@@ -105,6 +105,7 @@ window.LawStaffTalent = (function () {
         + '&title=' + encodeURIComponent(c.title || '') + '">';
     var cta = c.resume_url ? 'Preview candidate →' : 'Ask about this candidate →';
     return open
+      + '<img class="card-logo" src="/img/lawstaff-logo.png" alt="LawStaff Group" width="159" height="32">'
       + '<div class="mpc-card-head"><div class="mpc-avatar">' + initials(c.title) + '</div>'
       + '<div><div class="mpc-card-title">' + esc(c.title || 'Legal Professional') + '</div>'
       + '<div class="mpc-card-loc">' + PIN + ' ' + esc(c.location || 'United States') + '</div></div></div>'
