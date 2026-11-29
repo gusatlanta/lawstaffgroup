@@ -1,5 +1,5 @@
 /* LawStaff Group — legal talent feed.
-   Pulls blinded candidate cards (title, location, skills — never a name or
+   Pulls candidate preview cards (title, location, skills — never a name or
    contact detail) from the public search API and keeps only legal people. */
 window.LawStaffTalent = (function () {
   var API = 'https://100xrecruiting.com/api/public/candidates/search';
@@ -98,12 +98,12 @@ window.LawStaffTalent = (function () {
     ((c.skills && c.skills.length) ? c.skills : (c.systems || [])).slice(0, 3).forEach(function (s) {
       badges += '<span class="mpc-badge">' + esc(String(s).slice(0, 34)) + '</span>';
     });
-    // BENCH_RESUME_LINK_v1: open their blinded résumé; no résumé link → ask about them
+    // BENCH_RESUME_LINK_v1: open their candidate preview; no résumé link → ask about them
     var open = c.resume_url
       ? '<a class="mpc-card" href="' + esc(c.resume_url) + '" target="_blank" rel="noopener nofollow">'
       : '<a class="mpc-card" href="contact.html?candidate=' + encodeURIComponent(c.id)
         + '&title=' + encodeURIComponent(c.title || '') + '">';
-    var cta = c.resume_url ? 'View blinded résumé →' : 'Ask about this candidate →';
+    var cta = c.resume_url ? 'Preview candidate →' : 'Ask about this candidate →';
     return open
       + '<div class="mpc-card-head"><div class="mpc-avatar">' + initials(c.title) + '</div>'
       + '<div><div class="mpc-card-title">' + esc(c.title || 'Legal Professional') + '</div>'
