@@ -356,6 +356,7 @@ img { max-width: 100%; display: block; }
   box-shadow: var(--shadow-sm); transition: transform .18s, box-shadow .18s, border-color .18s;
 }
 .mpc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(42,156,192,.4); }
+.card-logo { display: block; height: 32px; width: auto; max-width: 168px; object-fit: contain; object-position: left center; margin: 0 0 10px; background: #fff; }
 .mpc-card-head { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
 .mpc-avatar { width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .9rem; color: var(--white); background: var(--grad-brand); font-family: var(--font-head); }
 .mpc-card-title { font-weight: 600; color: var(--ink); font-size: .96rem; line-height: 1.25; }
