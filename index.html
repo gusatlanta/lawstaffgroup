@@ -167,6 +167,14 @@
     .hs-suggest button:hover, .hs-suggest button.is-best { background: var(--light); }
     .hs-suggest strong { font-weight: 700; }
     .hero-split .hs-search + .hero-ctas { margin-top: 22px; }
+    /* HOME_COLUMNS_PHOTO_v1: columns photo behind the hero, same wash as the For Legal Talent page.
+       Photo: Unsplash License, https://unsplash.com/photos/white-concrete-pillar-during-daytime-7O7SjwqCPfc */
+    .hero.hero--photo {
+      background:
+        linear-gradient(160deg, rgba(10,27,54,.84) 0%, rgba(15,47,87,.74) 60%, rgba(17,69,111,.66) 100%),
+        url('https://images.unsplash.com/photo-1600856506316-db98a9808c8f?auto=format&fit=crop&w=1800&q=80') center 40% / cover no-repeat,
+        var(--grad-dark);
+    }
     @media (max-width: 800px) {
       .hs-search { flex-direction: column; align-items: stretch; }
       .hs-go { width: 100%; }
@@ -221,7 +229,7 @@
 <!-- FRACTIONAL_COUNSEL_v1 (Gus 10-24): the home page leads with the fractional
      counsel platform. Legal staffing (temp, temp-to-hire, direct hire, payroll)
      lives on services.html and the "Legal Staffing" menu. -->
-<section class="hero">
+<section class="hero hero--photo">
   <div class="container">
     <div class="hero-split">
       <div class="hero-copy">
@@ -231,7 +239,7 @@
         <form class="hs-search" id="hsSearch" action="hire-talent.html" method="get" role="search">
           <div class="hs-field">
             <svg class="hs-mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="hsTitle" name="title" type="text" placeholder="Job title, like Paralegal" autocomplete="off" aria-label="Job title" aria-autocomplete="list" aria-controls="hsSuggest">
+            <input id="hsTitle" name="title" type="text" placeholder="Find Talent: Job title, like Paralegal" autocomplete="off" aria-label="Job title" aria-autocomplete="list" aria-controls="hsSuggest">
             <button type="button" class="hs-x" id="hsClear" aria-label="Clear" hidden>&times;</button>
             <ul class="hs-suggest" id="hsSuggest" hidden></ul>
           </div>
