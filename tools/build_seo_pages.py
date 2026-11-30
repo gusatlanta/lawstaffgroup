@@ -868,7 +868,7 @@ def hub_page(kind):
 
 # ── Site-wide outputs ──────────────────────────────────────────────────────────
 ROOT_PAGES = ["", "hire.html", "join.html", "apply.html", "services.html", "candidates.html",
-              "salary-guide.html", "about.html", "contact.html"]
+              "hire-talent.html", "salary-guide.html", "about.html", "contact.html"]
 
 
 def generated_paths():

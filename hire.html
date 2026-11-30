@@ -137,6 +137,11 @@
     <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>For Clients</div>
     <h1>Attorneys and Legal Support, <em>Fractional to Full Time</em></h1>
     <p>Fractional and contract attorneys, paralegals, contract administrators and legal assistants for law firms and in-house legal teams. Every candidate is screened by a LawStaff recruiter, and works on our payroll while they're with you.</p>
+    <!-- HIRE_TALENT_SEARCH_v1: type a job title to see who is ready to interview (hire-talent.html). -->
+    <form class="db-search" action="hire-talent.html" method="get" role="search" style="margin-top:28px;">
+      <input type="text" name="title" placeholder="Type a job title, like Paralegal" aria-label="Job title" autocomplete="off" required>
+      <button type="submit" class="btn btn-primary"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Search Talent</button>
+    </form>
     <div class="page-hero-ctas">
       <a href="#request" class="btn btn-white btn-lg">Get Started →</a>
       <a href="candidates.html" class="btn btn-outline-white btn-lg">Browse Legal Talent</a>
@@ -648,6 +653,42 @@
   </div>
 </footer>
 
+<script>
+/* HIRE_TALENT_SEARCH_v1: "Get Started Now" on hire-talent.html opens this form with ?title=...&refs=...
+   The job title and the picked profiles go into the job order, so the recruiter sees them. */
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var title = (params.get('title') || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+  var refs = (params.get('refs') || '').split(',').map(function (s) { return s.trim(); })
+    .filter(function (s) { return /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/.test(s); }).slice(0, 5);
+  var form = document.querySelector('form[data-form="lawstaff-job-order"]');
+  if (!form || (!title && !refs.length)) return;
+  if (title) {
+    var jobTitle = document.createElement('input');
+    jobTitle.type = 'hidden';
+    jobTitle.name = 'job_title';
+    jobTitle.value = title;
+    form.appendChild(jobTitle);
+    var need = document.getElementById('jo-need');
+    var low = title.toLowerCase();
+    var pick = /paralegal/.test(low) ? 'Paralegal'
+      : /attorney|lawyer|counsel/.test(low) ? 'Attorney'
+      : /assistant|secretary/.test(low) ? 'Legal assistant / secretary'
+      : /contract/.test(low) ? 'Contract administrator' : '';
+    if (need && !need.value && pick) need.value = pick;
+  }
+  if (refs.length) {
+    var details = document.getElementById('jo-details');
+    if (details && !details.value) {
+      details.value = 'Profiles I picked from your talent search' + (title ? ' for ' + title : '') + ': ' + refs.join(', ') + '.';
+    }
+    var note = document.createElement('p');
+    note.style.cssText = 'font-size:.9rem;color:var(--ink);background:var(--off-white);border-radius:8px;padding:10px 12px;margin:0 0 14px;';
+    note.textContent = refs.length === 1 ? '1 profile on your shortlist' : refs.length + ' profiles on your shortlist';
+    form.insertBefore(note, form.firstChild);
+  }
+})();
+</script>
 <script src="js/human-check.js"></script>
 <script src="js/main.js"></script>
 </body>
