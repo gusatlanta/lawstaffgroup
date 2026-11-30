@@ -130,6 +130,48 @@
 }
   </script>
   <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* HOME_HERO_SEARCH_v1: job-title search in the home hero, same look as hire-talent.html */
+    .hs-search { display: flex; align-items: flex-start; gap: 14px; max-width: 620px; margin-top: 28px; position: relative; }
+    .hs-field {
+      flex: 1; min-width: 0; position: relative; display: flex; align-items: center; gap: 10px;
+      background: #071422; border: 1.5px solid rgba(255,255,255,.72); border-radius: 12px;
+      min-height: 58px; padding: 8px 14px;
+    }
+    .hs-field:focus-within { border-color: #fff; }
+    .hs-mag { width: 20px; height: 20px; color: rgba(255,255,255,.86); flex: 0 0 auto; }
+    .hs-field input {
+      flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+      font: 500 1rem var(--font-body); color: #fff; padding: 8px 0;
+    }
+    .hs-field input::placeholder { color: rgba(255,255,255,.70); }
+    .hs-x { border: 0; background: none; color: rgba(255,255,255,.82); font-size: 20px; line-height: 1; cursor: pointer; padding: 0 4px; }
+    .hs-x[hidden] { display: none !important; }
+    .hs-go {
+      flex: 0 0 auto; border: 0; cursor: pointer; border-radius: 999px;
+      background: var(--grad-brand); color: #fff; font: 700 .95rem var(--font-body);
+      padding: 16px 30px; min-height: 58px; box-shadow: 0 4px 14px rgba(19,107,153,.25);
+    }
+    .hs-go:hover { filter: brightness(1.06); }
+    .hs-suggest {
+      position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20;
+      background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: var(--shadow); max-height: 220px; overflow: auto; list-style: none; margin: 0; padding: 6px 0;
+      text-align: left;
+    }
+    .hs-suggest[hidden] { display: none !important; }
+    .hs-suggest button {
+      display: block; width: 100%; text-align: left; background: none; border: 0; cursor: pointer;
+      padding: 10px 16px; font: 500 .95rem var(--font-body); color: var(--ink);
+    }
+    .hs-suggest button:hover, .hs-suggest button.is-best { background: var(--light); }
+    .hs-suggest strong { font-weight: 700; }
+    .hero-split .hs-search + .hero-ctas { margin-top: 22px; }
+    @media (max-width: 800px) {
+      .hs-search { flex-direction: column; align-items: stretch; }
+      .hs-go { width: 100%; }
+    }
+  </style>
 </head>
 <body>
 
@@ -158,7 +200,12 @@
             <a href="candidates.html">All Legal Talent</a>
           </div>
         </li>
-        <li><a href="salary-guide.html">Salary Guide</a></li>
+        <li class="has-mega">
+          <a href="salary-guide.html">Hiring Insights <span class="chevron">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="salary-guide.html">Legal Salary Guide 2026</a>
+          </div>
+        </li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <div class="nav-ctas">
@@ -181,28 +228,22 @@
         <span class="hero-kicker">Legal Staffing · Alpharetta, GA · Since 2003</span>
         <h1>Legal Temps &amp; <em>Fractional Attorneys</em> on Demand</h1>
         <p>Temporary paralegals, legal assistants and legal support, plus experienced fractional attorneys, for the hours you need. Every one screened by a LawStaff recruiter. We run payroll on every engagement, so you get the talent and the lawyers just practice law.</p>
+        <form class="hs-search" id="hsSearch" action="hire-talent.html" method="get" role="search">
+          <div class="hs-field">
+            <svg class="hs-mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="hsTitle" name="title" type="text" placeholder="Job title, like Paralegal" autocomplete="off" aria-label="Job title" aria-autocomplete="list" aria-controls="hsSuggest">
+            <button type="button" class="hs-x" id="hsClear" aria-label="Clear" hidden>&times;</button>
+            <ul class="hs-suggest" id="hsSuggest" hidden></ul>
+          </div>
+          <button type="submit" class="hs-go">Search</button>
+        </form>
         <div class="hero-ctas">
-          <a href="hire.html" class="btn-hero-pill btn-hero-pill--filled">Hire Talent →</a>
+          <a href="hire-talent.html" class="btn-hero-pill btn-hero-pill--filled">Hire Talent →</a>
           <a href="join.html" class="btn-hero-pill">Find Legal Work →</a>
         </div>
         <p class="hero-service-line">Temps &nbsp;·&nbsp; Temp-to-Hire &nbsp;·&nbsp; Fractional Attorneys &nbsp;·&nbsp; Fractional GC</p>
       </div>
       <div class="hero-cards">
-        <aside class="hero-guide" aria-label="Legal Salary Guide 2026">
-          <div class="hero-guide-top">
-            <img src="img/lawstaff-legal-cover.png" alt="" width="64" height="83">
-            <div>
-              <span class="hero-guide-kicker">New · Legal Salary Guide 2026</span>
-              <h2>What legal professionals are asking to be paid</h2>
-            </div>
-          </div>
-          <ul class="hero-guide-stats">
-            <li><b>$72K</b><span>Legal Assistant</span></li>
-            <li><b>$85K</b><span>Paralegal</span></li>
-            <li><b>$215K</b><span>Counsel / Attorney</span></li>
-          </ul>
-          <a href="salary-guide.html" class="hero-guide-link">Get the free guide →</a>
-        </aside>
         <div class="panel hero-jobs">
           <div class="panel-head">
             <span class="panel-label">Current Opportunities</span>
@@ -575,7 +616,7 @@ function lsgTalentSearch(f){
   var q=((f.specialty&&f.specialty.value)||'');
   var k=(f.q.value||'').trim();
   var kw=k||q;
-  window.location.href='candidates.html'+(kw?('?kw='+encodeURIComponent(kw)):'');
+  window.location.href='hire-talent.html'+(kw?('?title='+encodeURIComponent(kw)):''); /* HOME_HERO_SEARCH_v1 */
   return false;
 }
 (function(){
@@ -824,6 +865,186 @@ function lsgTalentSearch(f){
   </div>
 </footer>
 
+<script>
+/* HOME_HERO_SEARCH_v1: the home hero's job-title box. Suggestions come from the
+   same legal title list as hire-talent.html (copied helpers below); Search opens
+   hire-talent.html?title=... . Without JavaScript the form still submits there. */
+(function () {
+  var API = "https://100xrecruiting.com/api/public/candidates/search";
+  var TITLES_URL = "https://100xrecruiting.com/api/public/search-titles";
+  var TITLE_WAIT = 200;
+  var titleTimer = 0;
+  var titleAbort = null;
+  var titleInput = document.getElementById("hsTitle");
+  var suggest = document.getElementById("hsSuggest");
+  var clearBtn = document.getElementById("hsClear");
+  var form = document.getElementById("hsSearch");
+  if (!titleInput || !suggest || !clearBtn || !form) return;
+
+  function escReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function setClear() { clearBtn.hidden = !titleInput.value; }
+  function hideSuggest() { suggest.hidden = true; suggest.textContent = ""; }
+  function go(q) {
+    q = String(q || "").trim();
+    if (!q) { titleInput.focus(); return; }
+    location.href = "hire-talent.html?title=" + encodeURIComponent(q);
+  }
+  function plainTitle(value) {
+    var text = "";
+    var fromDict = false;
+    if (typeof value === "string") text = value;
+    else if (value && typeof value === "object") {
+      fromDict = true;
+      if (typeof value.name === "string") text = value.name;
+      else if (typeof value.title === "string") text = value.title;
+      else if (typeof value.label === "string") text = value.label;
+    }
+    text = String(text || "").replace(/\s+/g, " ").trim();
+    if (!text) return "";
+    if (/[{[\]]/.test(text) || /['"]\s*(?:name|title)\s*['"]\s*:/i.test(text)) {
+      var match = text.match(/['"]\s*(?:name|title)\s*['"]\s*:\s*['"]([^'"]+)/i);
+      if (!match) return "";
+      text = match[1].replace(/\s+/g, " ").trim();
+      fromDict = true;
+    }
+    if (fromDict && text && text === text.toLowerCase()) {
+      text = text.replace(/\b([a-z])/g, function (letter) { return letter.toUpperCase(); });
+    }
+    if (!text || text.length < 2) return "";
+    if (/[{}[\]<>]/.test(text) || /['"]\s*:/.test(text)) return "";
+    if (!/[A-Za-z]/.test(text)) return "";
+    if (/^(null|none|undefined|nan|n\/a)$/i.test(text)) return "";
+    return text.slice(0, 90);
+  }
+  function titlesFrom(data) {
+    var list = [];
+    if (Array.isArray(data)) list = data;
+    else if (data && Array.isArray(data.titles)) list = data.titles;
+    else if (data && Array.isArray(data.results)) list = data.results;
+    else if (data && Array.isArray(data.items)) list = data.items;
+    var out = [];
+    var seen = {};
+    list.forEach(function (item) {
+      var text = plainTitle(item);
+      var key = text.toLowerCase();
+      if (!text || seen[key]) return;
+      seen[key] = true;
+      out.push(text);
+    });
+    return out;
+  }
+  function cancelTitles() {
+    window.clearTimeout(titleTimer);
+    titleTimer = 0;
+    if (titleAbort) {
+      titleAbort.abort();
+      titleAbort = null;
+    }
+  }
+  function fetchTitles(q, signal) {
+    var opts = { headers: { Accept: "application/json" }, signal: signal };
+    var primary = TITLES_URL + "?q=" + encodeURIComponent(q) + "&field=legal";
+    return fetch(primary, opts).then(function (r) {
+      if (!r.ok) throw new Error("titles");
+      return r.json();
+    }).then(function (data) {
+      var list = titlesFrom(data);
+      if (!list.length) throw new Error("empty");
+      return list;
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") throw err;
+      if (signal && signal.aborted) {
+        var aborted = new Error("aborted");
+        aborted.name = "AbortError";
+        throw aborted;
+      }
+      var catalog = API + "?field=legal&per=20&title=" + encodeURIComponent(q);
+      return fetch(catalog, opts).then(function (r) {
+        if (!r.ok) throw new Error("catalog");
+        return r.json();
+      }).then(function (data) { return titlesFrom(data && data.results); });
+    });
+  }
+  function showTitles(q) {
+    var needle = String(q || "").trim();
+    suggest.textContent = "";
+    if (needle.length < 2 || titleInput.value.trim() !== needle) {
+      suggest.hidden = true;
+      return;
+    }
+    titleAbort = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var signal = titleAbort ? titleAbort.signal : undefined;
+    fetchTitles(needle, signal).then(function (hits) {
+      if (titleInput.value.trim() !== needle) return;
+      var low = needle.toLowerCase();
+      hits.sort(function (a, b) {
+        var as = a.toLowerCase().indexOf(low) === 0 ? 0 : 1;
+        var bs = b.toLowerCase().indexOf(low) === 0 ? 0 : 1;
+        return as - bs || a.localeCompare(b);
+      });
+      if (!hits.length) { suggest.hidden = true; return; }
+      hits.slice(0, 8).forEach(function (title, i) {
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        if (i === 0) btn.className = "is-best";
+        var re = new RegExp("(" + escReg(low) + ")", "ig");
+        title.split(re).forEach(function (part) {
+          if (!part) return;
+          if (part.toLowerCase() === low) {
+            var strong = document.createElement("strong");
+            strong.textContent = part;
+            btn.appendChild(strong);
+          } else btn.appendChild(document.createTextNode(part));
+        });
+        btn.addEventListener("click", function () {
+          cancelTitles();
+          titleInput.value = title;
+          setClear();
+          hideSuggest();
+          go(title);
+        });
+        li.appendChild(btn);
+        suggest.appendChild(li);
+      });
+      suggest.hidden = false;
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") return;
+      if (titleInput.value.trim() === needle) suggest.hidden = true;
+    });
+  }
+  function scheduleTitles() {
+    cancelTitles();
+    setClear();
+    var needle = titleInput.value.trim();
+    if (needle.length < 2) {
+      hideSuggest();
+      return;
+    }
+    titleTimer = window.setTimeout(function () { showTitles(needle); }, TITLE_WAIT);
+  }
+  titleInput.addEventListener("input", scheduleTitles);
+  titleInput.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { cancelTitles(); hideSuggest(); }
+  });
+  clearBtn.addEventListener("click", function () {
+    cancelTitles();
+    titleInput.value = "";
+    setClear();
+    hideSuggest();
+    titleInput.focus();
+  });
+  document.addEventListener("click", function (e) {
+    if (!form.contains(e.target)) hideSuggest();
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    cancelTitles();
+    hideSuggest();
+    go(titleInput.value);
+  });
+})();
+</script>
 <script src="js/main.js"></script>
 </body>
 </html>
