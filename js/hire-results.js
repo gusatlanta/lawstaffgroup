@@ -8,6 +8,9 @@
   var MAX_SELECT = 5;
   var MAX_ATTEMPTS = 4; /* first try, then 3 retries */
   var BACKOFF_MS = [500, 1000, 2000];
+  var WARM_WAIT_MS = 3000;
+  var WARM_LIMIT_MS = 60000;
+  var LOADING = "Loading candidates…";
   var NOT_LEGAL = /counselor|controller|bookkeep|accountant|accounting/i;
   var LEGAL = /paralegal|legal\s+(administrative\s+)?assistant|attorney|\blawyer\b|\bcounsel\b/i;
 
@@ -139,17 +142,23 @@
     if (title) url.searchParams.set("title", title);
     return url.toString();
   }
+  /* A warming flag with an empty list is not a finished search. */
+  function isWarming(data) {
+    return !!(data && data.warming === true && Array.isArray(data.results) && data.results.length === 0);
+  }
   /* HTTP 200 with an array is a real answer, even when that array is empty.
-     Anything else is a failure and must not be reported as no candidates. */
+     A warming empty list is not that answer. Anything else is a failure
+     and must not be reported as no candidates. */
   function readBody(response) {
     if (!response || response.status !== 200) return Promise.reject(busyError());
     return response.json().then(function (data) {
       if (data && !Array.isArray(data.results) && Array.isArray(data.candidates)) data.results = data.candidates;
+      if (isWarming(data)) return data;
       if (!data || data.ok === false || !Array.isArray(data.results)) throw busyError();
       return data;
     }, function () { throw busyError(); });
   }
-  function fetchPage(title, page, attempt, run) {
+  function fetchPage(title, page, attempt, run, startedAt) {
     if (run !== runNo) return Promise.reject(aborted());
     var url;
     try { url = searchUrl(title, page); }
@@ -159,17 +168,27 @@
       if (response.status >= 500) {
         if (attempt < MAX_ATTEMPTS) {
           return wait(BACKOFF_MS[attempt - 1] || 2000).then(function () {
-            return fetchPage(title, page, attempt + 1, run);
+            return fetchPage(title, page, attempt + 1, run, startedAt);
           });
         }
         return Promise.reject(busyError());
       }
-      return readBody(response);
+      return readBody(response).then(function (data) {
+        if (run !== runNo) return Promise.reject(aborted());
+        if (!isWarming(data)) return data;
+        if (Date.now() - startedAt >= WARM_LIMIT_MS) return Promise.reject(busyError());
+        showLoading();
+        return wait(WARM_WAIT_MS).then(function () {
+          if (run !== runNo) return Promise.reject(aborted());
+          if (Date.now() - startedAt >= WARM_LIMIT_MS) return Promise.reject(busyError());
+          return fetchPage(title, page, 1, run, startedAt);
+        });
+      });
     }, function () {
       if (run !== runNo) return Promise.reject(aborted());
       if (attempt < MAX_ATTEMPTS) {
         return wait(BACKOFF_MS[attempt - 1] || 2000).then(function () {
-          return fetchPage(title, page, attempt + 1, run);
+          return fetchPage(title, page, attempt + 1, run, startedAt);
         });
       }
       return Promise.reject(busyError());
@@ -177,8 +196,9 @@
   }
   function loadAll(title, run) {
     var rows = [];
+    var startedAt = Date.now();
     function next(page) {
-      return fetchPage(title, page, 1, run).then(function (data) {
+      return fetchPage(title, page, 1, run, startedAt).then(function (data) {
         if (run !== runNo) return Promise.reject(aborted());
         if (page === 1 && data.results.length === 0) return { rows: [], zero: true };
         rows = rows.concat(data.results);
@@ -278,6 +298,14 @@
     return "";
   }
   function hideBusy() { if (busyEl) busyEl.hidden = true; }
+  function showLoading() {
+    hideBusy();
+    if (emptyEl) { emptyEl.hidden = true; emptyEl.textContent = ""; }
+    if (countEl) countEl.textContent = LOADING;
+    if (bannerEl) bannerEl.hidden = true;
+    if (grid) grid.textContent = "";
+    document.body.setAttribute("data-search-state", "loading");
+  }
   function showBusy() {
     loadedOk = false;
     if (countEl) countEl.textContent = "";
@@ -471,7 +499,7 @@
       document.body.setAttribute("data-search-state", "idle");
       return;
     }
-    if (countEl) countEl.textContent = "Loading candidates.";
+    if (countEl) countEl.textContent = LOADING;
     document.body.setAttribute("data-search-state", "loading");
     loadAll(q, mine).then(function (pack) {
       if (mine !== runNo) return;
