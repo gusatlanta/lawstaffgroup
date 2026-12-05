@@ -1321,7 +1321,7 @@ def write_home_positions():
 
 # ── Site-wide outputs ──────────────────────────────────────────────────────────
 ROOT_PAGES = ["", "hire.html", "join.html", "apply.html", "services.html", "candidates.html",
-              "hire-talent.html", "salary-guide.html", "about.html", "contact.html"]
+              "hire-talent.html", "hire-talent/results/", "salary-guide.html", "about.html", "contact.html"]
 
 
 def generated_paths():
@@ -1403,7 +1403,8 @@ def write_faq_schema(name):
     block = ld({"@context": "https://schema.org", **faq_ld([(clean(q), clean(a)) for q, a in pairs])})
     block = block.replace('<script type="application/ld+json">', '<script type="application/ld+json" id="faq-schema">', 1)
     text = re.sub(r'\n  <script type="application/ld\+json" id="faq-schema">.*?</script>', "", text, flags=re.S)
-    text = text.replace('  <link rel="stylesheet" href="css/styles.css">', f'  {block}\n  <link rel="stylesheet" href="css/styles.css">', 1)
+    if pairs:  # a page with no visible FAQ (the new home and hire pages) gets no empty FAQPage block
+        text = text.replace('  <link rel="stylesheet" href="css/styles.css">', f'  {block}\n  <link rel="stylesheet" href="css/styles.css">', 1)
     path.write_text(text, encoding="utf-8", newline="\n")
     return len(pairs)
 

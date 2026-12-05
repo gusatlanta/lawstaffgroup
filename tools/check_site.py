@@ -96,7 +96,8 @@ def main() -> int:
 
     # 3. sitemap
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-    listed = {u[len(BASE):] or "index.html" for u in re.findall(r"<loc>([^<]+)</loc>", sitemap)}
+    # a folder URL (the home page, hire-talent/results/) stands for that folder's index.html
+    listed = {re.sub(r"(^|/)$", r"\1index.html", u[len(BASE):]) for u in re.findall(r"<loc>([^<]+)</loc>", sitemap)}
     for name in texts:
         if name not in listed and name not in NOT_IN_SITEMAP:
             problems.append(f"sitemap.xml: {name} is not listed")
