@@ -333,7 +333,7 @@
         <h3 class="talent-banner-title">Let’s talk about your shortlist</h3>
         <p>Pick up to five profiles and tell us what you need. Want to talk now? Call <a href="tel:+14042500790">404-250-0790</a> or <a href="tel:+16787775627">678-777-5627</a>.</p>
       </div>
-      <a id="talentConnect" class="talent-connect" href="hire.html#request">Get Started Now</a>
+      <a id="talentConnect" class="talent-connect" href="contact.html">Get Started Now</a>
     </div>
     <p id="talentLimit" class="talent-limit" hidden>You can pick up to 5 people.</p>
     <div class="talent-grid" id="talentGrid"></div>
@@ -770,7 +770,7 @@
     if (currentQ) params.set("title", currentQ);
     if (selected.length) params.set("refs", selected.join(","));
     var query = params.toString();
-    return "hire.html" + (query ? "?" + query : "") + "#request";
+    return "contact.html" + (query ? "?" + query : ""); /* LAWSTAFF_PICKS_TO_CONTACT_v1: hire.html has no job order form now */
   }
   function updateConnect() {
     if (connectEl) connectEl.setAttribute("href", connectHref());
@@ -781,7 +781,7 @@
     if (title) params.set("title", title);
     var id = cardId(c);
     if (id) params.set("refs", id);
-    return "hire.html?" + params.toString() + "#request";
+    return "contact.html?" + params.toString();
   }
   function resumeHref(c) {
     var keys = ["resume_url", "preview_url", "digital_resume_url", "share_url"];

@@ -285,19 +285,35 @@
 <script src="js/human-check.js"></script>
 <script src="js/main.js"></script>
 <script>
-/* Arriving from a candidate card: carry the candidate reference into the form. */
+/* Arriving from a candidate card or the talent search: carry the candidate references into the form.
+   ?candidate=ID is one card; ?refs=ID,ID is the up-to-5 shortlist from hire-talent/results/ and
+   hire-talent.html (LAWSTAFF_PICKS_TO_CONTACT_v1); ?title= alone is the job title searched. */
 (function(){
   var p=new window.URLSearchParams(window.location.search);
-  var id=(p.get('candidate')||'').replace(/[^0-9]/g,'');
-  var title=(p.get('title')||'').slice(0,120);
-  if(!id) return;
-  document.getElementById('candidate-id').value=id;
-  document.getElementById('candidate-title').value=title+' (candidate #'+id+')';
+  var ids=[p.get('candidate')||''].concat((p.get('refs')||'').split(','))
+    .map(function(s){return s.replace(/[^0-9]/g,'').slice(0,12);})
+    .filter(function(s,i,all){return s&&all.indexOf(s)===i;}).slice(0,5);
+  var title=(p.get('title')||'').replace(/\s+/g,' ').trim().slice(0,120);
+  if(!ids.length&&!title) return;
   var note=document.getElementById('candNote');
-  note.textContent='You are asking about: '+(title||'a candidate')+' (candidate #'+id+'). Send the form and we will make the introduction.';
-  note.style.display='block';
+  var message=document.getElementById('message');
   document.getElementById('i-am').selectedIndex=1;
-  document.getElementById('message').value='I would like to learn more about this candidate'+(title?' ('+title+')':'')+'.';
+  if(ids.length===1){
+    var id=ids[0];
+    document.getElementById('candidate-id').value=id;
+    document.getElementById('candidate-title').value=title+' (candidate #'+id+')';
+    note.textContent='You are asking about: '+(title||'a candidate')+' (candidate #'+id+'). Send the form and we will make the introduction.';
+    message.value='I would like to learn more about this candidate'+(title?' ('+title+')':'')+'.';
+  }else if(ids.length){
+    var list=ids.map(function(s){return '#'+s;}).join(', ');
+    document.getElementById('candidate-title').value=(title?title+' ':'')+'(candidates '+list+')';
+    note.textContent='You picked '+ids.length+' candidates'+(title?' for '+title:'')+': '+list+'. Send the form and we will make the introductions.';
+    message.value='I would like to learn more about these candidates'+(title?' ('+title+')':'')+': '+list+'.';
+  }else{
+    note.textContent='You searched for: '+title+'. Tell us about the opening and a recruiter will follow up.';
+    message.value='I am hiring for this role: '+title+'.';
+  }
+  note.style.display='block';
 })();
 </script>
 </body>
