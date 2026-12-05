@@ -422,7 +422,7 @@
       lines.push('');
     });
     lines.push('Consent: answers are true; OK to check references and license status; ask before each client submission.');
-    lines.push('Next step: set up their video interview (' + field('email') + ').');
+    lines.push('Next step: set up their 30-second video intro (' + field('email') + ').');
     return lines.join('\n');
   }
 
