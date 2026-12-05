@@ -12,7 +12,9 @@
   var WARM_LIMIT_MS = 60000;
   var LOADING = "Loading candidates…";
   var NOT_LEGAL = /counselor|controller|bookkeep|accountant|accounting/i;
-  var LEGAL = /paralegal|legal\s+(administrative\s+)?assistant|attorney|\blawyer\b|\bcounsel\b/i;
+  /* Legal titles only. "legal" covers legal assistants, secretaries, administrators, billing and
+     nurse consultants, positions the site places; before, a Legal Secretary search kept 10 of 100. */
+  var LEGAL = /paralegal|\blegal\b|attorney|\blawyer\b|\bcounsel\b|law\s+clerk|docket|litigation\s+support/i;
 
   var titleInput = document.getElementById("htTitle");
   var filtersEl = document.getElementById("heroFilters");
