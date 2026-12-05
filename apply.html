@@ -95,7 +95,7 @@
         <section class="lsa-tab" data-title="Contact" hidden>
           <header class="lsa-tab-head">
             <span class="lsa-letter" aria-hidden="true">B</span>
-            <div><h2 tabindex="-1">Contact</h2><p>We'll send your video interview link to this email.</p></div>
+            <div><h2 tabindex="-1">Contact</h2><p>We'll send your next steps to this email.</p></div>
           </header>
           <div class="lsa-row">
             <div class="lsa-field"><label for="f-first">First name</label><input type="text" id="f-first" name="first_name" class="form-control" autocomplete="given-name" required data-label="First name"></div>
@@ -363,7 +363,7 @@
         <section class="lsa-tab" data-title="Résumé &amp; interview" hidden>
           <header class="lsa-tab-head">
             <span class="lsa-letter" aria-hidden="true">F</span>
-            <div><h2 tabindex="-1">Résumé &amp; interview</h2><p>Your résumé is the first thing a recruiter reads. Right after you send this, you can record your video interview.</p></div>
+            <div><h2 tabindex="-1">Résumé &amp; interview</h2><p>Your résumé is the first thing a recruiter reads. Right after you send this, you'll answer a few questions about your legal skills, then record your video interview.</p></div>
           </header>
           <div class="lsa-field">
             <label for="f-cv">Your résumé <span class="lsa-hint">PDF or Word, up to 10 MB</span></label>
@@ -409,12 +409,17 @@
       <section class="lsa-sheet lsa-done" id="lsaDone" hidden aria-labelledby="doneTitle">
         <span class="lsa-letter lsa-letter--done" aria-hidden="true">✓</span>
         <h2 id="doneTitle" tabindex="-1">Your file is in</h2>
+        <div id="doneQuestions" hidden>
+          <p>Thanks, <span class="doneName"></span>. Your next step is a few quick questions about your legal skills, about 5 minutes. Answer them now, or later from the link we email to <strong class="doneEmail"></strong>. Then you'll record a short video interview.</p>
+          <p class="lsa-record"><a id="doneQuestionsLink" class="btn btn-primary" href="#" target="_blank" rel="noopener">Answer the questions now</a></p>
+        </div>
         <div id="doneVideo" hidden>
           <p>Thanks, <span class="doneName"></span>. Your next step is a short video interview. Record it now, or later from the link we email to <strong class="doneEmail"></strong>.</p>
           <p class="lsa-record"><a id="doneVideoLink" class="btn btn-primary" href="#" target="_blank" rel="noopener">Record your video interview now</a></p>
         </div>
-        <p id="doneManual">Thanks, <span class="doneName"></span>. A LawStaff recruiter will email you at <strong class="doneEmail"></strong> to set up your video interview.</p>
+        <p id="doneManual">Thanks, <span class="doneName"></span>. A LawStaff recruiter will email you at <strong class="doneEmail"></strong> with your next steps.</p>
         <ol class="num-steps">
+          <li><strong>Answer a few questions</strong> about your legal skills.</li>
           <li><strong>Record your video interview</strong> from your phone or laptop.</li>
           <li><strong>A LawStaff recruiter reviews your file,</strong> checks references and, for attorneys, license status.</li>
           <li><strong>When a role fits, we call you first.</strong> Your profile goes to a client only with your OK.</li>
@@ -429,6 +434,6 @@
 </main>
 
 <script src="js/human-check.js"></script>
-<script src="js/lawstaff-application.js"></script>
+<script src="js/lawstaff-application.js?v=lsq1"></script>
 </body>
 </html>

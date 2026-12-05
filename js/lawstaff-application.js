@@ -476,7 +476,7 @@
         bad.fromServer = true;
         throw bad;
       }
-      finish(name, json.video_link || '');
+      finish(name, json.video_link || '', json.questions_link || '');
     } catch (err) {
       nextBtn.disabled = false;
       nextBtn.textContent = 'Send my application';
@@ -485,12 +485,17 @@
     }
   }
 
-  function finish(name, videoLink) {
+  function finish(name, videoLink, questionsLink) {
     var email = field('email');
     clearDraft();
     savedAt = 0;   /* stop the 'Saved on this device … ago' timer overwriting the Sent line */
     form.hidden = true;
-    if (videoLink) {   /* the door answered with a record link: offer it right here */
+    var doneQ = document.getElementById('doneQuestions');
+    if (questionsLink && doneQ) {   /* LAWSTAFF_QUESTIONS_FIRST_v1: the legal skills questions first, then the video */
+      document.getElementById('doneManual').hidden = true;
+      doneQ.hidden = false;
+      document.getElementById('doneQuestionsLink').href = questionsLink;
+    } else if (videoLink) {   /* the door answered with a record link: offer it right here */
       document.getElementById('doneManual').hidden = true;
       document.getElementById('doneVideo').hidden = false;
       document.getElementById('doneVideoLink').href = videoLink;

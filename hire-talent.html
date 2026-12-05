@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8016NR4VR1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-8016NR4VR1');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="apple-touch-icon" href="img/favicon-180.png">
+  <title>Find Legal Talent | LawStaff Group</title>
+  <meta name="description" content="Type a job title to see paralegals, legal assistants, legal secretaries and attorneys who are ready to interview. Filter by location, skills, education and years of experience.">
+  <link rel="canonical" href="https://www.lawstaffgroup.net/hire-talent.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LawStaff Group">
+  <meta property="og:title" content="Find Legal Talent | LawStaff Group">
+  <meta property="og:description" content="Type a job title to see paralegals, legal assistants, legal secretaries and attorneys who are ready to interview.">
+  <meta property="og:url" content="https://www.lawstaffgroup.net/hire-talent.html">
+  <meta property="og:image" content="https://www.lawstaffgroup.net/img/lawstaff-logo.png">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0b1f3d">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* HIRE_TALENT_SEARCH_v1: the styles from Staff Financial's results page, in LawStaff's colors */
+    .rs-hero { background: var(--grad-dark); color: #fff; padding: 36px 0 30px; }
+    .rs-hero h1 {
+      font-family: var(--font-head); font-weight: 400; color: #fff;
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem); letter-spacing: -.02em; margin: 0 0 22px;
+    }
+    .rs-hero h1 b { font-weight: 700; color: var(--teal-light); }
+    .ht-search { display: flex; align-items: flex-start; gap: 14px; max-width: 820px; position: relative; }
+    .ht-field {
+      flex: 1; min-width: 0; position: relative; display: flex; align-items: center; gap: 10px;
+      background: #071422; border: 1.5px solid rgba(255,255,255,.72); border-radius: 12px;
+      min-height: 58px; padding: 8px 14px;
+    }
+    .ht-field:focus-within { border-color: #fff; }
+    .ht-mag { width: 20px; height: 20px; color: rgba(255,255,255,.86); flex: 0 0 auto; }
+    .ht-field input {
+      flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+      font: 500 1rem var(--font-body); color: #fff; padding: 8px 0;
+    }
+    .ht-field input::placeholder { color: rgba(255,255,255,.70); }
+    .ht-x {
+      border: 0; background: none; color: rgba(255,255,255,.82); font-size: 20px; line-height: 1;
+      cursor: pointer; padding: 0 4px;
+    }
+    .ht-x[hidden] { display: none !important; }
+    .ht-go {
+      flex: 0 0 auto; border: 0; cursor: pointer; border-radius: 999px;
+      background: var(--grad-brand); color: #fff; font: 700 .95rem var(--font-body);
+      padding: 16px 30px; min-height: 58px; box-shadow: 0 4px 14px rgba(19,107,153,.25);
+    }
+    .ht-go:hover { filter: brightness(1.06); }
+    .ht-suggest {
+      position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20;
+      background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: var(--shadow); max-height: 240px; overflow: auto; list-style: none; margin: 0; padding: 6px 0;
+    }
+    .ht-suggest[hidden] { display: none !important; }
+    .ht-suggest button {
+      display: block; width: 100%; text-align: left; background: none; border: 0; cursor: pointer;
+      padding: 10px 16px; font: 500 .95rem var(--font-body); color: var(--ink);
+    }
+    .ht-suggest button:hover, .ht-suggest button.is-best { background: var(--light); }
+    .ht-suggest strong { font-weight: 700; }
+    .rs-quick { margin: 16px 0 0; font-size: .92rem; color: rgba(255,255,255,.8); }
+    .rs-quick a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin: 0 12px 0 0; white-space: nowrap; }
+    .rs-quick a:hover { color: var(--teal-light); }
+    .rs-body { background: #fff; padding: 22px 0 80px; }
+    .talent-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .talent-pill-wrap { position: relative; }
+    .talent-pill-wrap[hidden] { display: none !important; }
+    .talent-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--light); color: var(--blue-dark); border: 1.5px solid transparent;
+      border-radius: 999px; padding: 10px 16px; font: 600 15px var(--font-body); cursor: pointer;
+    }
+    .talent-pill .caret { width: 12px; height: 12px; transition: transform .15s; }
+    .talent-pill[aria-expanded="true"] { border-color: var(--blue-dark); background: rgba(42,156,192,.16); }
+    .talent-pill[aria-expanded="true"] .caret { transform: rotate(180deg); }
+    .talent-pill.is-set { box-shadow: inset 0 0 0 1.5px var(--teal); }
+    .talent-clear { background: none; border: 0; color: var(--teal); font: 600 15px var(--font-body); cursor: pointer; padding: 8px 4px; }
+    .talent-clear:hover { text-decoration: underline; color: var(--blue-dark); }
+    .talent-panel {
+      position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; width: 320px;
+      max-width: calc(100vw - 32px); background: var(--white); color: var(--ink);
+      border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
+    }
+    .talent-panel[hidden] { display: none !important; }
+    .talent-panel-head, .talent-panel-foot { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; }
+    .talent-panel-head { border-bottom: 1px solid var(--border); }
+    .talent-panel-head span { font-size: 12px; letter-spacing: .08em; font-weight: 700; text-transform: uppercase; color: var(--ink); }
+    .talent-x { width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--teal); cursor: pointer; font-size: 18px; }
+    .talent-panel-body { padding: 14px 16px; }
+    .talent-panel-foot { border-top: 1px solid var(--border); }
+    .talent-checks { display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow: auto; }
+    .talent-checks label { display: flex; gap: 8px; font-size: .92rem; cursor: pointer; }
+    .talent-apply { background: var(--grad-brand); color: #fff; border: 0; border-radius: 999px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
+    .talent-apply:disabled { background: var(--light); color: var(--gray-mark); cursor: not-allowed; }
+    .talent-panel-clear { background: none; border: 0; color: var(--blue); font-weight: 600; cursor: pointer; }
+    .lsg-loc { display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--off-white); }
+    .lsg-loc svg { width: 16px; height: 16px; color: var(--teal); flex: 0 0 auto; }
+    .lsg-loc input { flex: 1; border: 0; outline: none; background: transparent; font: 500 .95rem var(--font-body); color: var(--ink); }
+    .lsg-suggest { list-style: none; margin: 8px 0 0; padding: 0; max-height: 180px; overflow: auto; }
+    .lsg-suggest[hidden] { display: none !important; }
+    .lsg-suggest button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 8px 2px; cursor: pointer; font: 500 .92rem var(--font-body); color: var(--ink); }
+    .lsg-suggest button.is-best { font-weight: 700; }
+    .talent-count-band { background: var(--light); border-radius: 10px; padding: 12px 16px; margin-top: 14px; }
+    .talent-count { margin: 0; font: 500 14px var(--font-body); color: var(--text); }
+    .talent-count a { color: var(--blue); font-weight: 600; }
+    /* SEARCH_PROGRESS_v1: a bar while the search runs */
+    .talent-progress { height: 6px; margin-top: 10px; background: #d6e6ee; border-radius: 99px; overflow: hidden; }
+    .talent-progress[hidden] { display: none; }
+    .talent-progress-bar { display: block; height: 100%; width: 0; background: var(--blue); border-radius: inherit; transition: width .2s linear; }
+    @media (prefers-reduced-motion: reduce) { .talent-progress-bar { transition: none !important; } }
+    .talent-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      background: #e7f4fa; border: 1px solid #c5e3f0; border-radius: 12px;
+      padding: 16px 18px; margin-top: 16px;
+    }
+    .talent-banner[hidden], .talent-limit[hidden] { display: none !important; }
+    .talent-banner-title {
+      display: flex; align-items: center; gap: 8px; margin: 0 0 4px;
+      font-family: var(--font-body); font-size: 1.05rem; font-weight: 700; color: var(--ink);
+    }
+    .talent-banner p { margin: 0; font-size: 14px; color: var(--ink); line-height: 1.45; }
+    .talent-skill-group { display: grid; gap: 8px; border: 0; min-inline-size: 0; margin: 0; padding: 0 0 8px; }
+    .talent-skill-group legend { font-weight: 700; padding: 0 0 6px; }
+    .talent-banner a:not(.talent-connect) { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .talent-connect {
+      flex: 0 0 auto; background: var(--navy); color: #fff; font-weight: 700;
+      border-radius: 999px; padding: 12px 22px; font-size: 15px; text-align: center;
+    }
+    .talent-connect:hover { background: var(--navy-mid); color: #fff; }
+    .talent-limit { margin: 8px 0 0; font-size: 13px; color: var(--blue); }
+    .talent-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
+    .talent-card {
+      background: #fff; border: 1px solid #e6ebf2; border-radius: 20px;
+      padding: 20px 20px 16px; box-shadow: 0 10px 28px rgba(14, 34, 64, .08);
+      display: flex; flex-direction: column; min-width: 0;
+    }
+    .talent-card.is-selected { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 10px 28px rgba(14, 34, 64, .08); }
+    .talent-card-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .talent-card .talent-logo { margin: 0; height: 30px; }
+    .talent-card h3 { margin: 12px 0 0; font-family: var(--font-head); font-size: 1.08rem; font-weight: 700; color: var(--ink); }
+    .talent-check { width: 18px; height: 18px; accent-color: var(--blue); flex: 0 0 auto; }
+    .talent-where { margin: 8px 0 0; font: 700 12px var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+    .talent-now { display: inline-block; margin-top: 8px; align-self: flex-start; background: rgba(42,156,192,.12); color: var(--blue-dark); border-radius: 999px; font: 700 12px var(--font-body); padding: 3px 8px; }
+    .talent-rule { height: 2px; border: 0; background: var(--blue); margin: 14px 0 12px; }
+    .talent-grade { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; }
+    .talent-rank {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 1.5rem; height: 1.5rem; padding: 0 6px; border-radius: 999px;
+      border: 1px solid #b7d4d8; background: #fff; color: #0f5a82;
+      font: 800 13px/1 var(--font-body);
+    }
+    .talent-stars { color: #1a76a7; letter-spacing: .08em; font-size: 15px; line-height: 1; }
+    .talent-stars .is-empty { color: #d5dbe3; }
+    .talent-years { margin: 0 0 8px; font: 400 14px var(--font-body); color: var(--text); }
+    .talent-meta { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0 0; font: 400 14px var(--font-body); color: var(--text); }
+    .talent-meta svg { width: 16px; height: 16px; margin-top: 2px; flex: 0 0 auto; color: var(--text-muted); }
+    .talent-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .talent-chip { border: 1px solid #d5e6f0; background: #f4fafc; color: var(--blue); border-radius: 999px; font: 600 12px var(--font-body); padding: 3px 9px; }
+    .talent-resume { display: inline-block; margin-top: auto; padding-top: 14px; color: var(--blue); font-weight: 700; font-size: 14px; }
+    .talent-resume:hover { text-decoration: underline; }
+    .talent-empty { margin-top: 16px; color: var(--text); }
+    @media (max-width: 1000px) {
+      .talent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 800px) {
+      .ht-search { flex-direction: column; align-items: stretch; }
+      .ht-go { width: 100%; }
+      .talent-grid { grid-template-columns: 1fr; }
+      .talent-banner { flex-direction: column; align-items: stretch; }
+      .talent-connect { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ───────────────────────────── -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand" aria-label="LawStaff Group — home">
+      <img src="img/lawstaff-logo.png" alt="LawStaff Group — powered by NorthPoint" class="brand-logo" width="159" height="58">
+    </a>
+    <div class="nav-menu" id="navMenu">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="hire.html">For Clients</a></li>
+        <li><a href="join.html">For Legal Talent</a></li>
+        <li><a href="index.html#how-it-works">How It Works</a></li>
+        <li class="has-mega">
+          <a href="services.html">Legal Staffing <span class="chevron">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="services.html">Hiring Solutions</a>
+            <a href="candidates.html?kw=attorney">Attorneys</a>
+            <a href="candidates.html?kw=paralegal">Paralegals</a>
+            <a href="candidates.html?kw=legal%20secretary">Legal Secretaries</a>
+            <a href="candidates.html?kw=legal%20administrator">Legal Administrators</a>
+            <a href="candidates.html?kw=litigation">Litigation Support</a>
+            <a href="candidates.html?kw=legal%20assistant">Legal Office Services</a>
+            <a href="candidates.html?kw=legal%20nurse">Legal Nurse Consultants</a>
+            <a href="candidates.html">All Legal Talent</a>
+          </div>
+        </li>
+        <li class="has-mega">
+          <a href="salary-guide.html">Hiring Insights <span class="chevron">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="salary-guide.html">Legal Salary Guide 2027</a>
+          </div>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-ctas">
+        <a href="apply.html" class="btn btn-outline-dark">Apply Now</a>
+        <a href="hire-talent.html" class="btn btn-primary">Hire Talent</a>
+      </div>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="rs-hero" id="htHero">
+  <div class="container">
+    <h1 id="rsTitle">Find Legal Talent</h1>
+    <form class="ht-search" id="htSearch" action="hire-talent.html" method="get" role="search">
+      <div class="ht-field" id="htField">
+        <svg class="ht-mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="htTitle" name="title" type="text" placeholder="Job title, like Paralegal" autocomplete="off" aria-label="Job title" aria-autocomplete="list" aria-controls="htSuggest">
+        <button type="button" class="ht-x" id="htClear" aria-label="Clear" hidden>&times;</button>
+        <ul class="ht-suggest" id="htSuggest" hidden></ul>
+      </div>
+      <button type="submit" class="ht-go">Search</button>
+    </form>
+    <p class="rs-quick">Popular searches:
+      <a href="hire-talent.html?title=Paralegal">Paralegal</a>
+      <a href="hire-talent.html?title=Legal%20Assistant">Legal Assistant</a>
+      <a href="hire-talent.html?title=Legal%20Secretary">Legal Secretary</a>
+      <a href="hire-talent.html?title=Attorney">Attorney</a>
+      <a href="hire-talent.html?title=Litigation%20Paralegal">Litigation Paralegal</a>
+    </p>
+  </div>
+</section>
+
+<section class="rs-body" id="htResults">
+  <div class="container">
+    <div class="talent-pills" id="heroFilters">
+      <div class="talent-pill-wrap">
+        <button type="button" class="talent-pill" data-panel-open="location" aria-expanded="false">Location <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="talent-panel" id="panel-location" hidden>
+          <div class="talent-panel-head"><span>Location</span><button type="button" class="talent-x" data-panel-close aria-label="Close">&times;</button></div>
+          <div class="talent-panel-body">
+            <label class="lsg-loc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              <input id="locInput" type="text" placeholder="City and state" maxlength="80" autocomplete="off" aria-label="City and state">
+            </label>
+            <ul class="lsg-suggest" id="locSuggest" hidden></ul>
+          </div>
+          <div class="talent-panel-foot">
+            <button type="button" class="talent-panel-clear" data-clear="location">Clear</button>
+            <button type="button" class="talent-apply" data-apply="location" disabled>Search this location</button>
+          </div>
+        </div>
+      </div>
+      <div class="talent-pill-wrap">
+        <button type="button" class="talent-pill" data-panel-open="skill" aria-expanded="false">Skills <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="talent-panel" id="panel-skill" hidden>
+          <div class="talent-panel-head"><span>Skills</span><button type="button" class="talent-x" data-panel-close aria-label="Close">&times;</button></div>
+          <div class="talent-panel-body">
+            <div class="talent-checks" id="skillOpts"></div>
+            <p id="skillMsg" style="margin:0;color:var(--text-muted);font-size:.9rem;">Search to see skills.</p>
+          </div>
+          <div class="talent-panel-foot">
+            <button type="button" class="talent-panel-clear" data-clear="skill">Clear</button>
+            <button type="button" class="talent-apply" data-apply="skill" disabled>Apply Filter</button>
+          </div>
+        </div>
+      </div>
+      <div class="talent-pill-wrap" id="eduFilter" hidden>
+        <button type="button" class="talent-pill" data-panel-open="edu" aria-expanded="false">Education <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="talent-panel" id="panel-edu" hidden>
+          <div class="talent-panel-head"><span>Education</span><button type="button" class="talent-x" data-panel-close aria-label="Close">&times;</button></div>
+          <div class="talent-panel-body">
+            <div class="talent-checks" data-group="edu">
+              <label><input type="checkbox" value="certification"> Certification</label>
+              <label><input type="checkbox" value="associates"> Associates</label>
+              <label><input type="checkbox" value="bachelors"> Bachelors</label>
+              <label><input type="checkbox" value="masters"> Masters</label>
+              <label><input type="checkbox" value="j.d."> Law degree (J.D.)</label>
+              <label><input type="checkbox" value="doctorate"> Doctorate</label>
+            </div>
+          </div>
+          <div class="talent-panel-foot">
+            <button type="button" class="talent-panel-clear" data-clear="edu">Clear</button>
+            <button type="button" class="talent-apply" data-apply="edu" disabled>Apply Filter</button>
+          </div>
+        </div>
+      </div>
+      <div class="talent-pill-wrap">
+        <button type="button" class="talent-pill" data-panel-open="years" aria-expanded="false">Years of Experience <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="talent-panel" id="panel-years" hidden>
+          <div class="talent-panel-head"><span>Years of Experience</span><button type="button" class="talent-x" data-panel-close aria-label="Close">&times;</button></div>
+          <div class="talent-panel-body">
+            <div class="talent-checks" data-group="years">
+              <label><input type="checkbox" value="0-2"> Less than 3 years</label>
+              <label><input type="checkbox" value="3-5"> 3 to 5 years</label>
+              <label><input type="checkbox" value="6-10"> 6 to 10 years</label>
+              <label><input type="checkbox" value="11-15"> 11 to 15 years</label>
+              <label><input type="checkbox" value="16+"> 16 or more years</label>
+            </div>
+          </div>
+          <div class="talent-panel-foot">
+            <button type="button" class="talent-panel-clear" data-clear="years">Clear</button>
+            <button type="button" class="talent-apply" data-apply="years" disabled>Apply Filter</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="talent-clear" id="clearFilters">Clear Filters</button>
+    </div>
+
+    <div class="talent-count-band"><p class="talent-count" id="talentCount" aria-live="polite"></p><div class="talent-progress" id="talentProgress" role="progressbar" aria-label="Searching candidates" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span class="talent-progress-bar"></span></div></div>
+    <div id="talentBanner" class="talent-banner" hidden>
+      <div>
+        <h3 class="talent-banner-title">Let’s talk about your shortlist</h3>
+        <p>Pick up to five profiles and tell us what you need. Want to talk now? Call <a href="tel:+14042500790">404-250-0790</a> or <a href="tel:+16787775627">678-777-5627</a>.</p>
+      </div>
+      <a id="talentConnect" class="talent-connect" href="hire.html#request">Get Started Now</a>
+    </div>
+    <p id="talentLimit" class="talent-limit" hidden>You can pick up to 5 people.</p>
+    <div class="talent-grid" id="talentGrid"></div>
+    <p class="talent-empty" id="talentEmpty" hidden></p>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-chip" aria-label="LawStaff Group — home">
+          <img src="img/lawstaff-logo.png" alt="LawStaff Group — powered by NorthPoint" class="brand-logo" width="159" height="58">
+        </a>
+        <p>Legal staffing for law firms and legal departments: fractional, contract, temp-to-hire and direct hire. Placing legal professionals since 2003.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Hire &amp; Apply</h4>
+        <ul>
+          <li><a href="hire.html#counsel">Hire Attorneys</a></li>
+          <li><a href="hire.html#support">Hire Legal Support</a></li>
+          <li><a href="hire.html#arrangements">Ways to Staff</a></li>
+          <li><a href="join.html">For Legal Talent</a></li>
+          <li><a href="apply.html">Apply Now</a></li>
+          <li><a href="index.html#fees">How Billing Works</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Positions We Place</h4>
+        <ul>
+          <li><a href="attorney-recruiters.html">Attorneys</a></li>
+          <li><a href="paralegal-recruiters.html">Paralegals</a></li>
+          <li><a href="legal-administrative-recruiters.html">Legal Assistants and Secretaries</a></li>
+          <li><a href="contracts-compliance-recruiters.html">Contracts and Compliance</a></li>
+          <li><a href="litigation-support-recruiters.html">Litigation Support and Billing</a></li>
+          <li><a href="index.html#positions">Every Position We Place</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Legal Staffing</a></li>
+          <li><a href="candidates.html">Browse Legal Talent</a></li>
+          <li><a href="locations/index.html">Talent by City</a></li>
+          <li><a href="locations/atlanta.html#metro-atlanta">Metro Atlanta Legal Staffing</a></li>
+          <li><a href="locations/remote.html">Remote Legal Staffing</a></li>
+          <li><a href="practice-areas/index.html">Practice Areas</a></li>
+          <li><a href="salary-guide.html">Legal Salary Guide 2027</a></li>
+          <li><a href="about.html#join">Join Our Team</a></li>
+          <li><a href="https://100xjobs.com" target="_blank" rel="noopener">Search Jobs ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>NorthPoint Search Group</h4>
+        <ul>
+          <li><a href="https://www.northpointsearchgroup.com/">Part of NorthPoint Search Group</a></li>
+          <li><a href="https://www.stafffinancial.com/">Staff Financial: Accounting &amp; Finance</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+14042500790">404-250-0790</a></li>
+          <li><a href="tel:+16787775627">678-777-5627</a></li>
+          <li><a href="hire.html#request">Get Started</a></li>
+          <li><a href="contact.html">Send a Message</a></li>
+          <li><span>925 North Point Pkwy, Suite 130<br>Alpharetta, GA 30005</span></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <span>&copy; 2026 LawStaff Group. Powered by <a href="https://www.northpointsearchgroup.com/">NorthPoint</a>. Part of NorthPoint Search Group. All rights reserved.</span>
+      <a href="contact.html">Contact Us</a>
+    </div>
+    <p class="footer-legal">LawStaff Group is a legal staffing company, not a law firm, and does not provide legal advice. Legal services are provided by the licensed attorneys clients retain.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+/* HIRE_TALENT_SEARCH_v1: Staff Financial's talent search (stafffinancial.com/hire-talent/results/)
+   for legal talent. Same search, filters and cards; it asks 100X for the legal job family
+   (field=legal) where Staff Financial asks for accounting. */
+(function () {
+
+  var API = "https://100xrecruiting.com/api/public/candidates/search";
+  var TITLES_URL = "https://100xrecruiting.com/api/public/search-titles";
+  var SHOW = 9;
+  var MAX_SELECT = 5;
+  var RANK_KEYS = ["rank", "grade", "abc", "abc_rank", "candidate_rank", "letter", "letter_grade", "recruiter_rank", "assessment", "rating"];
+  var TITLE_WAIT = 200;
+  var titleTimer = 0;
+  var titleAbort = null;
+  var CITIES = "Atlanta, GA|Alpharetta, GA|Marietta, GA|Roswell, GA|Sandy Springs, GA|Johns Creek, GA|Duluth, GA|Norcross, GA|Cumming, GA|Decatur, GA|Athens, GA|Savannah, GA|Augusta, GA|Columbus, GA|Macon, GA|New York, NY|Washington, DC|Chicago, IL|Los Angeles, CA|San Francisco, CA|Dallas, TX|Houston, TX|Austin, TX|Miami, FL|Charlotte, NC|Nashville, TN|Denver, CO|Phoenix, AZ|Seattle, WA|Boston, MA".split("|");
+  var titleInput = document.getElementById("htTitle");
+  var suggest = document.getElementById("htSuggest");
+  var clearBtn = document.getElementById("htClear");
+  var results = document.getElementById("htResults");
+  var countEl = document.getElementById("talentCount");
+  var grid = document.getElementById("talentGrid");
+  var emptyEl = document.getElementById("talentEmpty");
+  var filters = document.getElementById("heroFilters");
+  var eduFilter = document.getElementById("eduFilter");
+  var locInput = document.getElementById("locInput");
+  var locSuggest = document.getElementById("locSuggest");
+  var skillOpts = document.getElementById("skillOpts");
+  var skillMsg = document.getElementById("skillMsg");
+  var applied = { loc: "", skills: [], edu: [], years: [] };
+  var selected = [];
+  var allRows = [], lastTotal = null, lastFloor = false, loadedAll = false, currentQ = "", runNo = 0, openName = "";
+  var bannerEl = document.getElementById("talentBanner");
+  // SEARCH_PROGRESS_v1: the bar creeps while the first answer is on its way (a cold search can take
+  // several seconds), then steps forward with each page of 100 and fills when the cards show.
+  var progEl = document.getElementById("talentProgress");
+  var progBar = progEl ? progEl.querySelector(".talent-progress-bar") : null;
+  var progHide = 0, progTick = 0, progVal = 0;
+  function drawProgress() {
+    var v = Math.max(0, Math.min(100, Math.round(progVal)));
+    progBar.style.width = v + "%";
+    progEl.setAttribute("aria-valuenow", String(v));
+  }
+  function startProgress() {
+    if (!progEl || !progBar) return;
+    window.clearTimeout(progHide);
+    window.clearInterval(progTick);
+    progEl.hidden = false;
+    progVal = 4;
+    drawProgress();
+    // quick at first, slower as it nears 90%, so a slow first answer never looks stuck
+    progTick = window.setInterval(function () { progVal += (90 - progVal) * 0.05; drawProgress(); }, 200);
+  }
+  function stepProgress(pct) {
+    if (!progEl || !progBar || progEl.hidden) return;
+    progVal = Math.max(progVal, pct);
+    drawProgress();
+  }
+  function endProgress() {
+    if (!progEl || !progBar || progEl.hidden) return;
+    window.clearInterval(progTick);
+    progVal = 100;
+    drawProgress();
+    progHide = window.setTimeout(function () { progEl.hidden = true; progVal = 0; drawProgress(); }, 450);
+  }
+  function stopProgress() {
+    if (!progEl || !progBar) return;
+    window.clearTimeout(progHide);
+    window.clearInterval(progTick);
+    progEl.hidden = true;
+    progVal = 0;
+    drawProgress();
+  }
+  function fmtCount(n) { return Number(n).toLocaleString("en-US"); }
+  var connectEl = document.getElementById("talentConnect");
+  var limitEl = document.getElementById("talentLimit");
+
+  function escReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function setClear() { clearBtn.hidden = !titleInput.value; }
+  function hideSuggest() { suggest.hidden = true; suggest.textContent = ""; }
+  function plainTitle(value) {
+    var text = "";
+    var fromDict = false;
+    if (typeof value === "string") text = value;
+    else if (value && typeof value === "object") {
+      fromDict = true;
+      if (typeof value.name === "string") text = value.name;
+      else if (typeof value.title === "string") text = value.title;
+      else if (typeof value.label === "string") text = value.label;
+    }
+    text = String(text || "").replace(/\s+/g, " ").trim();
+    if (!text) return "";
+    if (/[{[\]]/.test(text) || /['"]\s*(?:name|title)\s*['"]\s*:/i.test(text)) {
+      var match = text.match(/['"]\s*(?:name|title)\s*['"]\s*:\s*['"]([^'"]+)/i);
+      if (!match) return "";
+      text = match[1].replace(/\s+/g, " ").trim();
+      fromDict = true;
+    }
+    if (fromDict && text && text === text.toLowerCase()) {
+      text = text.replace(/\b([a-z])/g, function (letter) { return letter.toUpperCase(); });
+    }
+    if (!text || text.length < 2) return "";
+    if (/[{}[\]<>]/.test(text) || /['"]\s*:/.test(text)) return "";
+    if (!/[A-Za-z]/.test(text)) return "";
+    if (/^(null|none|undefined|nan|n\/a)$/i.test(text)) return "";
+    return text.slice(0, 90);
+  }
+  function titlesFrom(data) {
+    var list = [];
+    if (Array.isArray(data)) list = data;
+    else if (data && Array.isArray(data.titles)) list = data.titles;
+    else if (data && Array.isArray(data.results)) list = data.results;
+    else if (data && Array.isArray(data.items)) list = data.items;
+    var out = [];
+    var seen = {};
+    list.forEach(function (item) {
+      var text = plainTitle(item);
+      var key = text.toLowerCase();
+      if (!text || seen[key]) return;
+      seen[key] = true;
+      out.push(text);
+    });
+    return out;
+  }
+  function cancelTitles() {
+    window.clearTimeout(titleTimer);
+    titleTimer = 0;
+    if (titleAbort) {
+      titleAbort.abort();
+      titleAbort = null;
+    }
+  }
+  function fetchTitles(q, signal) {
+    var opts = { headers: { Accept: "application/json" }, signal: signal };
+    var primary = TITLES_URL + "?q=" + encodeURIComponent(q) + "&field=legal";
+    return fetch(primary, opts).then(function (r) {
+      if (!r.ok) throw new Error("titles");
+      return r.json();
+    }).then(function (data) {
+      var list = titlesFrom(data);
+      if (!list.length) throw new Error("empty");
+      return list;
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") throw err;
+      if (signal && signal.aborted) {
+        var aborted = new Error("aborted");
+        aborted.name = "AbortError";
+        throw aborted;
+      }
+      var catalog = API + "?field=legal&per=20&title=" + encodeURIComponent(q);
+      return fetch(catalog, opts).then(function (r) {
+        if (!r.ok) throw new Error("catalog");
+        return r.json();
+      }).then(function (data) { return titlesFrom(data && data.results); });
+    });
+  }
+  function showTitles(q) {
+    var needle = String(q || "").trim();
+    suggest.textContent = "";
+    if (needle.length < 2 || titleInput.value.trim() !== needle) {
+      suggest.hidden = true;
+      return;
+    }
+    titleAbort = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var signal = titleAbort ? titleAbort.signal : undefined;
+    fetchTitles(needle, signal).then(function (hits) {
+      if (titleInput.value.trim() !== needle) return;
+      var low = needle.toLowerCase();
+      hits.sort(function (a, b) {
+        var as = a.toLowerCase().indexOf(low) === 0 ? 0 : 1;
+        var bs = b.toLowerCase().indexOf(low) === 0 ? 0 : 1;
+        return as - bs || a.localeCompare(b);
+      });
+      if (!hits.length) { suggest.hidden = true; return; }
+      hits.slice(0, 8).forEach(function (title, i) {
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        if (i === 0) btn.className = "is-best";
+        var re = new RegExp("(" + escReg(low) + ")", "ig");
+        title.split(re).forEach(function (part) {
+          if (!part) return;
+          if (part.toLowerCase() === low) {
+            var strong = document.createElement("strong");
+            strong.textContent = part;
+            btn.appendChild(strong);
+          } else btn.appendChild(document.createTextNode(part));
+        });
+        btn.addEventListener("click", function () {
+          cancelTitles();
+          titleInput.value = title;
+          setClear();
+          hideSuggest();
+          go(title);
+        });
+        li.appendChild(btn);
+        suggest.appendChild(li);
+      });
+      suggest.hidden = false;
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") return;
+      if (titleInput.value.trim() === needle) suggest.hidden = true;
+    });
+  }
+  function scheduleTitles() {
+    cancelTitles();
+    setClear();
+    var needle = titleInput.value.trim();
+    if (needle.length < 2) {
+      hideSuggest();
+      return;
+    }
+    titleTimer = window.setTimeout(function () { showTitles(needle); }, TITLE_WAIT);
+  }
+  titleInput.addEventListener("input", scheduleTitles);
+  clearBtn.addEventListener("click", function () {
+    cancelTitles();
+    titleInput.value = "";
+    setClear();
+    hideSuggest();
+    titleInput.focus();
+  });
+  document.getElementById("htSearch").addEventListener("submit", function (e) {
+    e.preventDefault();
+    cancelTitles();
+    hideSuggest();
+    go(titleInput.value.trim());
+  });
+
+  function setBanner(q) {
+    var el = document.getElementById("rsTitle");
+    if (!el) return;
+    el.textContent = "";
+    if (q) {
+      el.appendChild(document.createTextNode("Available "));
+      var b = document.createElement("b");
+      b.textContent = q;
+      el.appendChild(b);
+      el.appendChild(document.createTextNode(" talent for hire"));
+      document.title = q + " talent for hire | LawStaff Group";
+    } else {
+      el.textContent = "Find Legal Talent";
+      document.title = "Find Legal Talent | LawStaff Group";
+    }
+  }
+  function go(q) {
+    q = String(q || "").trim();
+    var next = new URLSearchParams(location.search);
+    if (q) next.set("title", q);
+    else next.delete("title");
+    var query = next.toString();
+    history.replaceState(null, "", location.pathname + (query ? "?" + query : ""));
+    setBanner(q);
+    if (q) run(q);
+    else {
+      allRows = [];
+      lastTotal = null;
+      stopProgress();
+      countEl.textContent = "Type a job title to see who is ready to interview.";
+      grid.textContent = "";
+      emptyEl.hidden = true;
+      if (bannerEl) bannerEl.hidden = true;
+    }
+  }
+
+  function yearKey(value) {
+    var n = parseInt(value, 10);
+    if (!isFinite(n)) return "";
+    if (n <= 2) return "0-2";
+    if (n <= 5) return "3-5";
+    if (n <= 10) return "6-10";
+    if (n <= 15) return "11-15";
+    return "16+";
+  }
+  function filterLabels(value) {
+    return (Array.isArray(value) ? value : []).map(function (entry) {
+      return textOf(typeof entry === "string" ? entry : entry && entry.name);
+    }).filter(Boolean);
+  }
+  function skillKey(value) { return value.toLowerCase(); }
+  function filterEducation(rows) {
+    return rows.some(function (c) { return !!eduLevel(c) || certList(c).length > 0; });
+  }
+  function matchRow(c) {
+    if (applied.skills.length) {
+      var have = new Set(filterLabels(c.skills).concat(filterLabels(c.systems)).map(skillKey));
+      if (!applied.skills.some(function (s) { return have.has(skillKey(s)); })) return false;
+    }
+    if (applied.years.length) {
+      var key = yearKey(c.years);
+      if (!key || applied.years.indexOf(key) < 0) return false;
+    }
+    if (applied.edu && applied.edu.length) {
+      var level = eduLevel(c).toLowerCase();
+      var hit = applied.edu.some(function (v) {
+        if (v === "certification") return level === "certification" || level === "cpa" || certList(c).length > 0;
+        return level === String(v).toLowerCase();
+      });
+      if (!hit) return false;
+    }
+    return true;
+  }
+  function realOn() { return !!(applied.skills.length || (applied.edu && applied.edu.length) || applied.years.length); }
+  function textOf(value) {
+    if (typeof value === "number" && isFinite(value)) return String(value);
+    if (typeof value !== "string") return "";
+    return value.replace(/\s+/g, " ").trim();
+  }
+  function cardId(c) {
+    var id = c && (c.ref != null ? c.ref : c.id);
+    if (typeof id === "number" && isFinite(id)) id = String(Math.trunc(id));
+    if (typeof id !== "string") return "";
+    id = id.trim();
+    return /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/.test(id) ? id : "";
+  }
+  function rankLetter(c) {
+    if (!c || typeof c !== "object") return "";
+    for (var i = 0; i < RANK_KEYS.length; i++) {
+      if (!Object.prototype.hasOwnProperty.call(c, RANK_KEYS[i])) continue;
+      var v = c[RANK_KEYS[i]];
+      if (v && typeof v === "object") v = v.rank || v.grade || v.letter || v.value || "";
+      var s = String(v == null ? "" : v).trim().toUpperCase();
+      var m = s.match(/^[ABC][+-]?$/);
+      if (m) return m[0].charAt(0);
+    }
+    return "";
+  }
+  function starRating(c) {
+    if (!c || typeof c !== "object") return null;
+    var keys = ["star_rating", "stars", "star"];
+    for (var i = 0; i < keys.length; i++) {
+      if (!Object.prototype.hasOwnProperty.call(c, keys[i])) continue;
+      var v = c[keys[i]];
+      if (typeof v === "string" && /^\d+(\.\d+)?$/.test(v.trim())) v = Number(v.trim());
+      if (typeof v === "number" && isFinite(v) && v >= 0 && v <= 5) return Math.round(v * 10) / 10;
+    }
+    if (typeof c.rating === "number" && isFinite(c.rating) && c.rating >= 0 && c.rating <= 5) return Math.round(c.rating * 10) / 10;
+    return null;
+  }
+  function rankWeight(c) {
+    var letter = rankLetter(c);
+    var stars = starRating(c);
+    var letterScore = letter === "A" ? 30 : letter === "B" ? 20 : letter === "C" ? 10 : 0;
+    return letterScore + (stars == null ? 0 : stars);
+  }
+  function sortCandidates(rows) {
+    return rows.map(function (c, i) { return { c: c, i: i }; }).sort(function (a, b) {
+      return rankWeight(b.c) - rankWeight(a.c) || a.i - b.i;
+    }).map(function (row) { return row.c; });
+  }
+  function connectHref() {
+    var params = new URLSearchParams();
+    if (currentQ) params.set("title", currentQ);
+    if (selected.length) params.set("refs", selected.join(","));
+    var query = params.toString();
+    return "hire.html" + (query ? "?" + query : "") + "#request";
+  }
+  function updateConnect() {
+    if (connectEl) connectEl.setAttribute("href", connectHref());
+  }
+  function askHref(c) {
+    var params = new URLSearchParams();
+    var title = currentQ || textOf(c && c.title);
+    if (title) params.set("title", title);
+    var id = cardId(c);
+    if (id) params.set("refs", id);
+    return "hire.html?" + params.toString() + "#request";
+  }
+  function resumeHref(c) {
+    var keys = ["resume_url", "preview_url", "digital_resume_url", "share_url"];
+    for (var i = 0; i < keys.length; i++) {
+      var u = c && c[keys[i]];
+      if (typeof u !== "string") continue;
+      u = u.trim();
+      if (/^https:\/\/([a-z0-9-]+\.)?(100xrecruiting\.com|lawstaffgroup\.net)\//i.test(u)) return u;
+      if (u.charAt(0) === "/" && u.charAt(1) !== "/") return u;
+    }
+    return "";
+  }
+  function pastTitles(c) {
+    var raw = c && (c.titles || c.past_titles || c.job_titles || c.previous_titles);
+    var list = [];
+    if (Array.isArray(raw)) list = raw;
+    else if (typeof raw === "string") list = raw.split(",");
+    else if (Array.isArray(c && c.jobs)) list = c.jobs;
+    var out = [];
+    list.forEach(function (item) {
+      var title = "";
+      if (typeof item === "string") title = item;
+      else if (item && typeof item.title === "string") title = item.title;
+      title = textOf(title);
+      if (title && out.indexOf(title) < 0) out.push(title);
+    });
+    return out.slice(0, 3).join(", ");
+  }
+  function eduLevel(c) {
+    var raw = c && (c.education_level || c.degree || c.education || c.edu || "");
+    if (Array.isArray(raw)) raw = raw[0] || "";
+    if (raw && typeof raw === "object") raw = raw.level || raw.degree || raw.name || "";
+    var text = textOf(raw);
+    if (!text) return "";
+    var low = text.toLowerCase();
+    if (/juris|\bj\.?\s?d\b/.test(low)) return "J.D.";
+    if (/doctor|ph\.?d/.test(low)) return "Doctorate";
+    if (/master|mba|m\.s\.|m\.b\.a|\bll\.?\s?m\b/.test(low)) return "Masters";
+    if (/bachelor|b\.s\.|b\.a\.|b\.b\.a/.test(low)) return "Bachelors";
+    if (/associate/.test(low)) return "Associates";
+    if (/\bcpa\b/.test(low)) return "CPA";
+    if (/certif/.test(low)) return "Certification";
+    if (text.length <= 20 && !/university|college|school|institute/i.test(text)) return text;
+    return "";
+  }
+  function yearsLine(c) {
+    var y = c && c.years;
+    if (typeof y === "string" && /^\d+(\.\d+)?$/.test(y.trim())) y = Number(y.trim());
+    if (typeof y !== "number" || !isFinite(y) || y < 0) return "";
+    var n = Math.round(y);
+    if (n < 1) return "Less than 1 year of experience";
+    return n === 1 ? "1 year of experience" : n + " years of experience";
+  }
+  function availLabel(c) {
+    var start = textOf(c && (c.start_date || c.start || c.available_on || c.availability_date));
+    if (start && start.length <= 40) return "Available " + start;
+    var a = textOf(c && c.availability);
+    if (a) {
+      if (/immediate|^now$|^available$/i.test(a)) return "Available";
+      if (a.length <= 40) return "Available " + a;
+    }
+    if (c && (c.available_temp === true || c.available === true || c.available_now === true)) return "Available";
+    return "";
+  }
+  function skillPills(c) {
+    var out = [];
+    var list = c && c.skills;
+    if (!Array.isArray(list)) return out;
+    list.forEach(function (item) {
+      var skill = "";
+      if (typeof item === "string") skill = item;
+      else if (item && typeof item.name === "string") skill = item.name;
+      skill = textOf(skill);
+      if (skill) skill = skill.charAt(0).toUpperCase() + skill.slice(1);
+      if (skill && out.indexOf(skill) < 0) out.push(skill);
+    });
+    return out.slice(0, 3);
+  }
+  function certList(c) {
+    var raw = c && (c.certifications || c.certs || c.certificates);
+    if (typeof raw === "string") raw = raw.split(/[,;]/);
+    if (!Array.isArray(raw)) return [];
+    var out = [];
+    raw.forEach(function (item) {
+      var name = "";
+      if (typeof item === "string") name = item;
+      else if (item && typeof item.name === "string") name = item.name;
+      name = textOf(name);
+      if (!name || name.length > 40 || /university|college|school|institute/i.test(name)) return;
+      if (out.indexOf(name) < 0) out.push(name);
+    });
+    return out.slice(0, 4);
+  }
+  function icon(paths) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    paths.forEach(function (d) {
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", d);
+      svg.appendChild(path);
+    });
+    return svg;
+  }
+  function metaRow(paths, label) {
+    var row = document.createElement("p");
+    row.className = "talent-meta";
+    row.appendChild(icon(paths));
+    var span = document.createElement("span");
+    span.textContent = label;
+    row.appendChild(span);
+    return row;
+  }
+  function placeLine(c) {
+    var raw = textOf(c && c.location) || [textOf(c && c.city), textOf(c && c.state)].filter(Boolean).join(", ");
+    if (!raw) return "";
+    var parts = raw.split(",");
+    if (parts.length >= 2) {
+      var city = parts[0].trim().replace(/\b([a-z])/g, function (ch) { return ch.toUpperCase(); });
+      var st = parts[1].trim().toUpperCase();
+      if (city && st) return city + ", " + st;
+    }
+    return raw;
+  }
+  function renderCard(c) {
+    var card = document.createElement("article");
+    card.className = "talent-card";
+    var id = cardId(c);
+    var title = textOf(c.title) || "Candidate";
+    var top = document.createElement("div");
+    top.className = "talent-card-top";
+    var mark = document.createElement("img");
+    mark.className = "card-logo talent-logo";
+    mark.src = "img/lawstaff-logo.png";
+    mark.alt = "LawStaff Group";
+    mark.width = 88;
+    mark.height = 32;
+    top.appendChild(mark);
+    if (id) {
+      var box = document.createElement("input");
+      box.type = "checkbox";
+      box.className = "talent-check";
+      box.checked = selected.indexOf(id) !== -1;
+      box.setAttribute("aria-label", "Select this " + title);
+      if (box.checked) card.classList.add("is-selected");
+      box.addEventListener("change", function () {
+        if (box.checked) {
+          if (selected.length >= MAX_SELECT) {
+            box.checked = false;
+            if (limitEl) limitEl.hidden = false;
+            return;
+          }
+          selected.push(id);
+          if (limitEl) limitEl.hidden = true;
+        } else {
+          selected = selected.filter(function (item) { return item !== id; });
+          if (limitEl) limitEl.hidden = true;
+        }
+        card.classList.toggle("is-selected", box.checked);
+        updateConnect();
+      });
+      top.appendChild(box);
+    }
+    card.appendChild(top);
+    var h = document.createElement("h3");
+    h.textContent = title;
+    card.appendChild(h);
+    var whereText = placeLine(c);
+    if (whereText) {
+      var where = document.createElement("p");
+      where.className = "talent-where";
+      where.textContent = whereText;
+      card.appendChild(where);
+    }
+    var avail = availLabel(c);
+    if (avail) {
+      var now = document.createElement("p");
+      now.className = "talent-now";
+      now.textContent = avail;
+      card.appendChild(now);
+    }
+    var rank = "";
+    if (c && Object.prototype.hasOwnProperty.call(c, "rank")) {
+      var rankText = String(c.rank == null ? "" : c.rank).trim().toUpperCase();
+      if (rankText === "A" || rankText === "B" || rankText === "C") rank = rankText;
+    }
+    var stars = null;
+    if (c && Object.prototype.hasOwnProperty.call(c, "star_rating")) {
+      var starValue = c.star_rating;
+      if (typeof starValue === "string" && /^\d+$/.test(starValue.trim())) starValue = Number(starValue.trim());
+      if (typeof starValue === "number" && isFinite(starValue) && Math.floor(starValue) === starValue && starValue >= 1 && starValue <= 5) {
+        stars = starValue;
+      }
+    }
+    if (rank || stars != null) {
+      var grade = document.createElement("p");
+      grade.className = "talent-grade";
+      if (rank) {
+        var badge = document.createElement("span");
+        badge.className = "talent-rank";
+        badge.textContent = rank;
+        badge.setAttribute("aria-label", "Grade " + rank);
+        grade.appendChild(badge);
+      }
+      if (stars != null) {
+        var glyphs = document.createElement("span");
+        glyphs.className = "talent-stars";
+        glyphs.setAttribute("aria-label", stars + " out of 5 stars");
+        glyphs.appendChild(document.createTextNode("★★★★★".slice(0, stars)));
+        var emptyStars = document.createElement("span");
+        emptyStars.className = "is-empty";
+        emptyStars.textContent = "☆☆☆☆☆".slice(0, 5 - stars);
+        glyphs.appendChild(emptyStars);
+        grade.appendChild(glyphs);
+      }
+      card.appendChild(grade);
+    }
+    var rule = document.createElement("hr");
+    rule.className = "talent-rule";
+    card.appendChild(rule);
+    var years = yearsLine(c);
+    if (years) {
+      var yearsEl = document.createElement("p");
+      yearsEl.className = "talent-years";
+      yearsEl.textContent = years;
+      card.appendChild(yearsEl);
+    }
+    var held = pastTitles(c);
+    if (held) {
+      card.appendChild(metaRow(["M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18","M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2","M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2","M10 6h4","M10 10h4","M10 14h4","M10 18h4"], held));
+    }
+    var level = eduLevel(c);
+    if (level) {
+      card.appendChild(metaRow(["M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z","M22 10v6","M6 12.5V16a6 3 0 0 0 12 0v-3.5"], level));
+    }
+    var certs = certList(c);
+    if (certs.length) {
+      card.appendChild(metaRow(["M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z","m9 12 2 2 4-4"], certs.join(", ")));
+    }
+    var skills = skillPills(c);
+    if (skills.length) {
+      var chips = document.createElement("div");
+      chips.className = "talent-chips";
+      skills.forEach(function (skill) {
+        var chip = document.createElement("span");
+        chip.className = "talent-chip";
+        chip.textContent = skill;
+        chips.appendChild(chip);
+      });
+      card.appendChild(chips);
+    }
+    var link = document.createElement("a");
+    link.className = "talent-resume";
+    var preview = resumeHref(c);
+    if (preview) {
+      link.href = preview;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Preview candidate";
+    } else {
+      link.href = askHref(c);
+      link.textContent = "Ask about this candidate";
+    }
+    card.appendChild(link);
+    return card;
+  }
+  function paint() {
+    var filtering = realOn();
+    var pool = sortCandidates(allRows.slice());
+    var keep = {};
+    pool.forEach(function (c) { var id = cardId(c); if (id) keep[id] = true; });
+    selected = selected.filter(function (id) { return keep[id]; }).slice(0, MAX_SELECT);
+    var rows = filtering ? pool.filter(matchRow) : pool;
+    var shown = rows.slice(0, SHOW);
+    grid.textContent = "";
+    if (!shown.length) {
+      countEl.textContent = applied.loc
+        ? "No matching previews for " + applied.loc + "."
+        : filtering ? "No candidates matched those filters." : "No candidate previews matched that title.";
+      emptyEl.hidden = false;
+      emptyEl.textContent = "Try another title, or schedule a call.";
+      if (bannerEl) bannerEl.hidden = false;
+      if (limitEl) limitEl.hidden = true;
+      updateConnect();
+      markPills();
+      return;
+    }
+    emptyEl.hidden = true;
+    if (bannerEl) bannerEl.hidden = false;
+    var total = !filtering && typeof lastTotal === "number" ? lastTotal : (filtering && loadedAll ? rows.length : null);
+    countEl.textContent = typeof total === "number"
+      ? "Top " + shown.length + " of " + fmtCount(total) + (lastFloor && !filtering ? "+" : "") + " candidates"
+      : "Top " + shown.length + " candidates";
+    shown.forEach(function (c) { grid.appendChild(renderCard(c)); });
+    updateConnect();
+    markPills();
+  }
+  function buildSkills() {
+    var software = new Map(), skills = new Map();
+    allRows.forEach(function (c) {
+      filterLabels(c.systems).forEach(function (label) {
+        var key = skillKey(label);
+        if (!software.has(key)) software.set(key, label);
+      });
+      var seen = new Set();
+      filterLabels(c.skills).forEach(function (label) {
+        var key = skillKey(label);
+        if (seen.has(key)) return;
+        seen.add(key);
+        var stat = skills.get(key) || { label: label, count: 0 };
+        stat.count++;
+        skills.set(key, stat);
+      });
+    });
+    var softwareLabels = Array.from(software.values()).sort(function (a,b) { return a.localeCompare(b); });
+    var skillLabels = Array.from(skills.entries()).filter(function (entry) { return !software.has(entry[0]); })
+      .map(function (entry) { return entry[1]; })
+      .sort(function (a,b) { return b.count - a.count || a.label.localeCompare(b.label); })
+      .slice(0,40).map(function (stat) { return stat.label; });
+    skillOpts.textContent = "";
+    skillMsg.hidden = !!(softwareLabels.length || skillLabels.length);
+    function group(title, names) {
+      if (!names.length) return;
+      var section = document.createElement("fieldset");
+      section.className = "talent-skill-group";
+      var heading = document.createElement("legend");
+      heading.textContent = title;
+      section.appendChild(heading);
+      names.forEach(function (name) {
+        var label = document.createElement("label");
+        var box = document.createElement("input");
+        box.type = "checkbox";
+        box.value = name;
+        box.checked = applied.skills.some(function (skill) { return skillKey(skill) === skillKey(name); });
+        label.appendChild(box);
+        label.appendChild(document.createTextNode(" " + name));
+        section.appendChild(label);
+      });
+      skillOpts.appendChild(section);
+    }
+    group("Software", softwareLabels);
+    group("Other skills", skillLabels);
+  }
+  function closePanels() {
+    openName = "";
+    filters.querySelectorAll(".talent-panel").forEach(function (p) { p.hidden = true; });
+    filters.querySelectorAll("[data-panel-open]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+  }
+  function markPills() {
+    filters.querySelectorAll(".talent-pill-wrap").forEach(function (wrap) {
+      var btn = wrap.querySelector("[data-panel-open]");
+      var name = btn.getAttribute("data-panel-open");
+      var on = name === "location" ? !!applied.loc : (applied[name === "skill" ? "skills" : name] || []).length > 0;
+      btn.classList.toggle("is-set", !!on);
+      if (name === "location") btn.firstChild.nodeValue = applied.loc ? "Location: " + applied.loc + " " : "Location ";
+    });
+  }
+  function checkedIn(panel) {
+    var out = [];
+    panel.querySelectorAll('input[type="checkbox"]:checked').forEach(function (b) { out.push(b.value); });
+    return out;
+  }
+  function cityKey(q) {
+    return String(q || "").toLowerCase().replace(/[,\s]+/g, " ").trim();
+  }
+  function cityHits(q) {
+    var needle = cityKey(q);
+    if (!needle) return [];
+    return CITIES.filter(function (city) { return cityKey(city).indexOf(needle) >= 0; }).slice(0, 8);
+  }
+  function applyLocation(value) {
+    var text = textOf(value).slice(0, 80);
+    var key = cityKey(text);
+    var hits = cityHits(text).filter(function (city) {
+      return cityKey(city) === key || cityKey(city.split(",")[0]) === key;
+    });
+    if (hits.length === 1) text = hits[0];
+    locInput.value = text;
+    locSuggest.hidden = true;
+    closePanels();
+    if (text === applied.loc) return;
+    applied.loc = text;
+    if (currentQ) run(currentQ, true);
+    else markPills();
+  }
+  locInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && locInput.value.trim()) {
+      event.preventDefault();
+      applyLocation(locInput.value);
+    }
+  });
+  function showCities(q) {
+    var hits = cityHits(q);
+    locSuggest.textContent = "";
+    if (!hits.length) { locSuggest.hidden = true; return; }
+    hits.forEach(function (city, i) {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = city;
+      if (i === 0) btn.className = "is-best";
+      btn.addEventListener("click", function () {
+        applyLocation(city);
+      });
+      li.appendChild(btn);
+      locSuggest.appendChild(li);
+    });
+    locSuggest.hidden = false;
+  }
+  filters.addEventListener("click", function (event) {
+    var openBtn = event.target.closest("[data-panel-open]");
+    if (openBtn) {
+      var name = openBtn.getAttribute("data-panel-open");
+      if (openName === name) { closePanels(); return; }
+      closePanels();
+      document.getElementById("panel-" + name).hidden = false;
+      openBtn.setAttribute("aria-expanded", "true");
+      openName = name;
+      return;
+    }
+    if (event.target.closest("[data-panel-close]")) { closePanels(); return; }
+    var applyBtn = event.target.closest("[data-apply]");
+    if (applyBtn && !applyBtn.disabled) {
+      var which = applyBtn.getAttribute("data-apply");
+      if (which === "location") { applyLocation(locInput.value); return; }
+      else applied[which === "skill" ? "skills" : which] = checkedIn(document.getElementById("panel-" + which));
+      closePanels();
+      paint();
+      return;
+    }
+    var clearOne = event.target.closest("[data-clear]");
+    if (clearOne) {
+      var target = clearOne.getAttribute("data-clear");
+      if (target === "location") { applyLocation(""); return; }
+      else {
+        applied[target === "skill" ? "skills" : target] = [];
+        document.getElementById("panel-" + target).querySelectorAll("input").forEach(function (i) { i.checked = false; });
+        clearOne.closest(".talent-panel").querySelector(".talent-apply").disabled = true;
+      }
+      closePanels();
+      paint();
+    }
+  });
+  filters.addEventListener("input", function (event) {
+    var panel = event.target.closest(".talent-panel");
+    if (!panel) return;
+    if (event.target.id === "locInput") showCities(event.target.value);
+    var btn = panel.querySelector(".talent-apply");
+    if (!btn) return;
+    var ready = !!panel.querySelector('input[type="checkbox"]:checked') || !!(locInput && locInput.value.trim() && panel.id === "panel-location");
+    btn.disabled = !ready;
+  });
+  document.getElementById("clearFilters").addEventListener("click", function () {
+    var reload = !!applied.loc;
+    applied = { loc: "", skills: [], edu: [], years: [] };
+    if (locInput) locInput.value = "";
+    locSuggest.hidden = true;
+    filters.querySelectorAll('input[type="checkbox"]').forEach(function (b) { b.checked = false; });
+    filters.querySelectorAll(".talent-apply").forEach(function (b) { b.disabled = true; });
+    closePanels();
+    if (reload && currentQ) run(currentQ, true);
+    else paint();
+  });
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest("#htField")) hideSuggest();
+    if (openName && !event.target.closest(".talent-panel, [data-panel-open]")) closePanels();
+  });
+
+  function loadPage(q, place, page, tries) {
+    var params = new URLSearchParams({ field: "legal", per: "100", page: String(page), title: q });
+    if (place) params.set("location", place);
+    var url = API + "?" + params.toString();
+    return fetch(url, { headers: { Accept: "application/json" } }).then(function (r) {
+      if (!r.ok) throw new Error("search");
+      return r.json();
+    }).then(function (data) {
+      if (data && data.warming && tries < 3) {
+        return new Promise(function (resolve) { setTimeout(function () { resolve(loadPage(q, place, page, tries + 1)); }, 1000); });
+      }
+      return data || {};
+    });
+  }
+  function run(q, keepFilters) {
+    var mine = ++runNo;
+    currentQ = q || "";
+    var place = applied.loc;
+    titleInput.value = currentQ;
+    setClear();
+    countEl.textContent = "Searching our candidates…";
+    startProgress();
+    grid.textContent = "";
+    emptyEl.hidden = true;
+    if (!keepFilters) {
+      applied = { loc: place, skills: [], edu: [], years: [] };
+      selected = [];
+      filters.querySelectorAll('input[type="checkbox"]').forEach(function (box) { box.checked = false; });
+    }
+    allRows = [];
+    lastTotal = null;
+    lastFloor = false;
+    loadedAll = false;
+    skillOpts.textContent = "";
+    eduFilter.hidden = true;
+    if (bannerEl) bannerEl.hidden = true;
+    markPills();
+    closePanels();
+    if (limitEl) limitEl.hidden = true;
+    var rows = [], total = null, floor = false;
+    function next(page) {
+      return loadPage(q, place, page, 0).then(function (data) {
+        if (mine !== runNo) return;
+        if (typeof data.total === "number") total = data.total;
+        if (page === 1) floor = !!data.total_is_floor;
+        var batch = data.results || [];
+        rows = rows.concat(batch);
+        var pages = data.pages || 1;
+        var want = Math.max(1, Math.min(pages, 8));
+        if (page < pages && page < 8 && batch.length) {
+          stepProgress(30 + 65 * page / want);
+          return next(page + 1);
+        }
+        allRows = rows;
+        lastTotal = total;
+        lastFloor = floor;
+        loadedAll = typeof total === "number" ? rows.length >= total : true;
+        buildSkills();
+        eduFilter.hidden = !filterEducation(rows);
+        endProgress();
+        paint();
+        window.scrollTo(0, 0);
+      });
+    }
+    next(1).catch(function () {
+      if (mine !== runNo) return;
+      stopProgress();
+      countEl.textContent = "";
+      countEl.appendChild(document.createTextNode("Search is unavailable right now. Call "));
+      var phoneA = document.createElement("a");
+      phoneA.href = "tel:+14042500790";
+      phoneA.textContent = "404-250-0790";
+      countEl.appendChild(phoneA);
+      countEl.appendChild(document.createTextNode(" or "));
+      var phoneB = document.createElement("a");
+      phoneB.href = "tel:+16787775627";
+      phoneB.textContent = "678-777-5627";
+      countEl.appendChild(phoneB);
+      countEl.appendChild(document.createTextNode("."));
+    });
+  }
+  var params = new URLSearchParams(location.search);
+  var initial = params.get("title") || "";
+  setBanner(initial);
+  titleInput.value = initial;
+  setClear();
+  if (initial) run(initial);
+  else countEl.textContent = "Type a job title to see who is ready to interview.";
+
+})();
+</script>
+</body>
+</html>

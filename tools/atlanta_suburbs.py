@@ -57,7 +57,7 @@ SUBURBS = [
               "No. Many of our Buckhead placements are with small firms that need one strong support person, full time or part time."),
              ("Can a placement start as contract and become Direct Hire?",
               "Yes. Temp-to-hire lets you see the work first, and you can make an offer when you are ready.")],
-        nearby=["midtown", "sandy-springs", "cumberland"]),
+        nearby=["midtown", "sandy-springs", "cumberland", "chamblee"]),
     dict(
         slug="midtown",
         desc="Legal staffing in Midtown Atlanta: contract attorneys, litigation paralegals and e-discovery support for large firms and legal departments.", city="Midtown Atlanta", short="Midtown", county="Fulton County (City of Atlanta)", img="books",
@@ -79,7 +79,7 @@ SUBURBS = [
               "Yes. Project and trial coverage is one of the main reasons Midtown firms call us."),
              ("Is this the same as your Atlanta fractional counsel page?",
               "No. That page covers part-time general counsel for businesses across the metro. This one is about legal support and contract attorney staffing in Midtown.")],
-        nearby=["buckhead", "cumberland", "sandy-springs"]),
+        nearby=["downtown-atlanta", "buckhead", "decatur", "cumberland"]),
     dict(
         slug="sandy-springs",
         desc="Legal staffing in Sandy Springs, GA: healthcare, compliance and corporate paralegals plus legal ops staff for Perimeter Center legal teams.", city="Sandy Springs", county="Fulton County", img="desk",
@@ -101,7 +101,7 @@ SUBURBS = [
               "Yes. Tell us your requirements in the job order and we build them into the timeline."),
              ("We also need a staff accountant. Can you help?",
               "Accounting roles go to our sister firm Staff Financial, which covers Sandy Springs.")],
-        nearby=["buckhead", "roswell", "alpharetta"]),
+        nearby=["buckhead", "dunwoody", "roswell", "alpharetta"]),
     dict(
         slug="marietta",
         desc="Legal staffing in Marietta, GA: litigation, family law and probate paralegals and legal assistants for firms near the Cobb County courthouses.", city="Marietta", county="Cobb County", img="books",
@@ -123,7 +123,7 @@ SUBURBS = [
               "Tell us the language and the work, and we will screen for it and confirm it before you interview."),
              ("Is there a minimum length for a contract placement?",
               "No fixed minimum. Short leave coverage and longer contracts both work. Put the expected length in the job order.")],
-        nearby=["cumberland", "buckhead", "roswell"]),
+        nearby=["kennesaw", "smyrna", "cumberland", "roswell"]),
     dict(
         slug="cumberland",
         desc="Legal staffing in Cumberland, GA: insurance defense and workers' comp paralegals plus corporate legal assistants near the Galleria.", city="Cumberland", county="Cobb County", img="desk",
@@ -145,7 +145,7 @@ SUBURBS = [
               "Yes. Contract administrators, legal assistants and corporate paralegals can start on contract, temp-to-hire or Direct Hire."),
              ("What about finance roles at the same company?",
               "Accounting and finance searches go to our sister firm Staff Financial, which covers Cumberland.")],
-        nearby=["marietta", "buckhead", "midtown"]),
+        nearby=["smyrna", "marietta", "buckhead", "midtown"]),
     dict(
         slug="roswell",
         desc="Legal staffing in Roswell, GA: real estate closing paralegals, estate planning assistants and legal receptionists for neighborhood law firms.", city="Roswell", county="Fulton County", img="books",
@@ -167,7 +167,7 @@ SUBURBS = [
               "Yes, full time or part time, on contract or temp-to-hire."),
              ("We are a single-office firm. Do you still help?",
               "Yes. Most Roswell clients are single-office firms.")],
-        nearby=["alpharetta", "sandy-springs", "marietta"]),
+        nearby=["alpharetta", "sandy-springs", "marietta", "woodstock"]),
     dict(
         slug="johns-creek",
         desc="Legal staffing in Johns Creek, GA: IP and trademark paralegals, contract administrators and closing processors for local companies and firms.", city="Johns Creek", county="Fulton County", img="desk",
@@ -189,7 +189,7 @@ SUBURBS = [
               "Your agreements can be signed before the placement starts. Put them in the job order."),
              ("Do you also recruit accountants in Johns Creek?",
               "Accounting and finance roles go to our sister firm Staff Financial.")],
-        nearby=["alpharetta", "duluth", "cumming"]),
+        nearby=["alpharetta", "duluth", "suwanee", "cumming"]),
     dict(
         slug="cumming",
         desc="Legal staffing in Cumming, GA: family law, probate and closing paralegals and legal assistants for Forsyth County law firms.", city="Cumming", county="Forsyth County", img="books",
@@ -211,7 +211,7 @@ SUBURBS = [
               "Yes. We screen for builder and lender closing experience when you ask."),
              ("Can we hire the person after a contract period?",
               "Yes. Temp-to-hire placements can move to your payroll when you are ready.")],
-        nearby=["alpharetta", "johns-creek", "roswell"]),
+        nearby=["alpharetta", "johns-creek", "suwanee", "gainesville"]),
     dict(
         slug="duluth",
         desc="Legal staffing in Duluth, GA: bilingual legal assistants, immigration paralegals and corporate legal support for Gwinnett firms and U.S. offices.", city="Duluth", county="Gwinnett County", img="desk",
@@ -233,7 +233,7 @@ SUBURBS = [
               "Yes. Put the schedule in the job order and we screen for candidates who can work it."),
              ("Who handles accounting hires at our U.S. office?",
               "Accounting and finance roles go to our sister firm Staff Financial, which recruits in Duluth.")],
-        nearby=["norcross", "johns-creek", "cumming"]),
+        nearby=["norcross", "suwanee", "lawrenceville", "johns-creek"]),
     dict(
         slug="norcross",
         desc="Legal staffing in Norcross, GA: Spanish-English bilingual PI case managers, immigration paralegals and legal receptionists.", city="Norcross", county="Gwinnett County", img="books",
@@ -255,7 +255,7 @@ SUBURBS = [
               "Yes. Put the hours in the job order and we screen for availability."),
              ("Do you handle payroll for contract placements?",
               "Yes. Contract and temp-to-hire placements work on our payroll, and you approve hours weekly.")],
-        nearby=["duluth", "sandy-springs", "buckhead"]),
+        nearby=["duluth", "chamblee", "tucker", "sandy-springs"]),
     dict(
         slug="athens",
         desc="Legal staffing in Athens, GA: local paralegals and legal assistants, plus remote Georgia-admitted contract attorneys for northeast Georgia firms.", city="Athens", county="Athens-Clarke County", img="desk",
@@ -277,5 +277,5 @@ SUBURBS = [
               "We place law clerks and recent graduates and confirm bar status, so you know whether they can practice yet."),
              ("Can a placement start as contract?",
               "Yes. Contract, temp-to-hire and Direct Hire are all available.")],
-        nearby=["cumming", "duluth", "johns-creek"]),
+        nearby=["gainesville", "lawrenceville", "duluth"]),
 ]
