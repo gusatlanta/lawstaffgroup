@@ -46,7 +46,9 @@ class HiringClubNavTest(unittest.TestCase):
                 text,
                 rel,
             )
-            self.assertIn("Through December 31. After that, a year is $399.", text, rel)
+            self.assertIn("$249", text, rel)
+            self.assertNotIn("After December 31", text, rel)
+            self.assertNotIn("$399", text, rel)
 
 
 

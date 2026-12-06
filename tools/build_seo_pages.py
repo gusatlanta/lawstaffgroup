@@ -42,7 +42,7 @@ from remote_data import REMOTE
 SUBURBS = SUBURBS + SUBURBS_MORE
 
 SITE = Path(__file__).resolve().parent.parent
-BASE = "https://www.lawstaffgroup.net"
+BASE = "https://www.lawstaffgroup.com"
 # GA4 measurement tag. The same snippet is in every hand-written page's <head>.
 # tools/check_ga_tag.py lists any HTML page that is missing it. Keep this in
 # page() so a rebuild does not strip the tag.
