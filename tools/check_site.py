@@ -26,7 +26,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-BASE = "https://www.lawstaffgroup.com/"
+BASE = "https://www.lawstaffgroup.net/"
 NOT_IN_SITEMAP = {"apply.html", "downloads/lawstaff-salary-guide-legal.html"}
 
 

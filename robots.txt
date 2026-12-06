@@ -21,4 +21,4 @@ User-agent: Meta-ExternalAgent
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://www.lawstaffgroup.com/sitemap.xml
+Sitemap: https://www.lawstaffgroup.net/sitemap.xml
