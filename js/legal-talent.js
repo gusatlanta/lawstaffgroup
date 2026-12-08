@@ -23,25 +23,15 @@ window.LawStaffTalent = (function () {
     return US_PLACE.test(loc) || /^remote$/i.test(loc);
   }
 
-  function fetchPage(param, value, page) {
-    var url = API + '?' + param + '=' + encodeURIComponent(value) + '&page=' + (page || 1);
-    return fetch(url).then(function (r) { return r.json(); })
-      .then(function (d) { return (d && d.ok) ? d : { results: [], pages: 1 }; })
-      .catch(function () { return { results: [], pages: 1 }; });
-  }
-
-  /* Every page of results for one query (the API returns 12 per page). */
+  /* ONE_CALL_PER_TITLE_v1 (12-08): one search per title, 100 people, legal family only. This used to ask for up
+     to 10 pages of 12 per title, all at once (about 60 searches per home-page visit), and a few visitors filled
+     every request thread on the 100X server. Six titles x 100 is still far more than the 24 cards the home page
+     shows. */
   function fetchAll(param, value) {
-    return fetchPage(param, value, 1).then(function (first) {
-      var pages = Math.min(first.pages || 1, 10);
-      var rest = [];
-      for (var p = 2; p <= pages; p++) rest.push(fetchPage(param, value, p));
-      return Promise.all(rest).then(function (more) {
-        var out = (first.results || []).slice();
-        more.forEach(function (m) { out = out.concat(m.results || []); });
-        return out;
-      });
-    });
+    var url = API + '?' + param + '=' + encodeURIComponent(value) + '&field=legal&per=100&page=1';
+    return fetch(url).then(function (r) { return r.json(); })
+      .then(function (d) { return (d && d.ok) ? (d.results || []) : []; })
+      .catch(function () { return []; });
   }
 
   function dedupe(list) {
