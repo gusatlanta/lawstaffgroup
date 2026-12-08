@@ -46,9 +46,10 @@ class HiringClubNavTest(unittest.TestCase):
                 text,
                 rel,
             )
-            self.assertIn("$249", text, rel)
-            self.assertNotIn("After December 31", text, rel)
-            self.assertNotIn("$399", text, rel)
+            price = text.find("$249")
+            line = text.find("Join by Dec 31, then $399.")
+            button = text.find('class="jtc-btn"')
+            self.assertTrue(0 <= price < line < button, rel)
 
 
 
