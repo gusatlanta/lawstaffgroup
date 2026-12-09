@@ -46,8 +46,8 @@ class HiringClubNavTest(unittest.TestCase):
                 text,
                 rel,
             )
-            price = text.find("$249")
-            line = text.find("Join by Dec 31, then $399.")
+            price = text.find("$995")
+            line = text.find("One plan. A year of membership.")
             button = text.find('class="jtc-btn"')
             self.assertTrue(0 <= price < line < button, rel)
 
