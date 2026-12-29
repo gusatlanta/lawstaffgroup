@@ -348,7 +348,7 @@
     if (i === last) {
       buildReview();
       /* HUMAN_CHECK_v1: the "Verify you are human" box lives on tab G only, put there when it opens. */
-      if (window.HumanCheck) HumanCheck.attach(form, { before: tabs[last].querySelector('.lsa-note') });
+      if (window.HumanCheck) HumanCheck.attach(form, { before: tabs[last].querySelector('.lsa-note'), math: false });
     }
     renderIndex();
     if (focus === false) return;
