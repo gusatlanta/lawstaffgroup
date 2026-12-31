@@ -130,6 +130,7 @@
 }
   </script>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/reels.css">
   <style>
     /* HOME_HERO_SEARCH_v1: job-title search in the home hero, same look as hire-talent.html */
     .hs-search { display: flex; align-items: flex-start; gap: 14px; max-width: 620px; margin-top: 28px; position: relative; }
@@ -300,6 +301,22 @@
   }).catch(none);
 })();
 </script>
+
+<!-- LEGAL_VIDEO_REELS_v1: sideways sample reel row. Real videos only after a candidate opts in. -->
+<section class="section reel-section" id="video-reels" style="scroll-margin-top:90px;">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">Video résumés</span>
+        <h2 class="section-title">Watch legal talent</h2>
+        <p class="section-sub">Swipe the row. Tap a video to play it. Sample reels are made up. Real videos show only when a candidate opts in.</p>
+      </div>
+      <a href="reels.html" class="btn btn-outline-dark" style="flex-shrink:0;">See all reels</a>
+    </div>
+    <p class="reel-note">SAMPLE reels. These people are made up.</p>
+    <div class="reel-row" id="reelRowHome" aria-label="Sample legal video résumés"></div>
+  </div>
+</section>
 
 <!-- ── How it works ──────────────────────────── -->
 <section class="section" id="how-it-works" style="scroll-margin-top:90px;">
@@ -1153,6 +1170,8 @@ function lsgTalentSearch(f){
   });
 })();
 </script>
+<script src="js/reels-data.js"></script>
+<script src="js/reels.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
