@@ -1,0 +1,98 @@
+/* LawStaff video résumés. White cards, green means go, phone first. */
+:root { --go: #1f8a3b; --go-dark: #176e2f; }
+
+.reel-section { background: #fff; }
+.reel-note {
+  display: inline-block; margin: 0 0 14px; padding: 6px 12px;
+  background: #fff6d8; color: #5a4300; border-radius: 999px;
+  font-size: .82rem; font-weight: 700;
+}
+.reel-row {
+  display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; padding: 4px 2px 16px;
+}
+.reel-tile {
+  flex: 0 0 220px; scroll-snap-align: start; background: #fff;
+  border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  box-shadow: var(--shadow-sm); color: inherit;
+}
+.reel-tile video, .reel-tile img.reel-poster {
+  width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0b1f3d; display: block;
+}
+.reel-tile-body { padding: 12px 12px 14px; }
+.reel-tile-body strong { display: block; font-size: .98rem; color: var(--ink); }
+.reel-tile-body span { display: block; font-size: .82rem; color: var(--text-muted); margin-top: 2px; }
+.reel-sample-tag {
+  display: inline-block; margin-bottom: 6px; padding: 2px 8px; border-radius: 999px;
+  background: #fff6d8; color: #5a4300; font-size: .72rem; font-weight: 800; letter-spacing: .04em;
+}
+
+.candidate-card {
+  background: #fff; color: #0b1f3d; border-radius: 12px; padding: 14px 16px;
+  margin: 10px 0; border: 1px solid var(--border); border-top: 4px solid var(--teal);
+}
+.candidate-card b { display: block; font-size: 1.05rem; }
+.candidate-card small { display: block; margin-top: 3px; color: var(--text-muted); font-size: .9rem; }
+.candidate-card .reel-sample-tag { margin: 0 0 8px; }
+
+.reel-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.btn-go, .btn-short {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 999px; font-weight: 800; cursor: pointer;
+  text-decoration: none; line-height: 1.2;
+}
+.btn-go {
+  background: var(--go); color: #fff; padding: 16px 22px; font-size: 1.05rem;
+  min-height: 52px; width: 100%;
+}
+.btn-go:hover { background: var(--go-dark); color: #fff; }
+.btn-short {
+  background: #fff; color: var(--go); border: 2px solid var(--go);
+  padding: 12px 18px; font-size: .95rem; min-height: 48px;
+}
+.btn-short[aria-pressed="true"] { background: #e8f6ec; }
+.reel-more { margin-top: 8px; }
+.reel-more a { color: var(--blue); font-weight: 700; }
+
+.watch-page { background: #fff; }
+.watch-wrap { max-width: 520px; margin: 0 auto; padding: 16px 16px 40px; }
+.watch-stage {
+  position: relative; background: #000; border-radius: 16px; overflow: hidden;
+}
+.watch-stage video, .watch-stage iframe {
+  width: 100%; aspect-ratio: 9 / 16; display: block; border: 0; background: #000;
+  max-height: 58vh; object-fit: cover;
+}
+.watch-sound {
+  position: absolute; left: 12px; bottom: 12px; z-index: 2;
+  background: #000b; color: #fff; border: 0; border-radius: 999px;
+  padding: 8px 14px; font-weight: 700; cursor: pointer;
+}
+.watch-back { display: inline-block; margin: 0 0 12px; color: var(--blue); font-weight: 700; }
+.watch-plain { color: var(--text-muted); font-size: .92rem; margin: 10px 0 0; }
+
+.invite-box, .short-box, .add-box {
+  max-width: 520px; margin: 0 auto; background: #fff; padding: 8px 0 40px;
+}
+.invite-box h1, .short-box h1, .add-box h1 { font-size: 1.7rem; margin-bottom: 8px; }
+.invite-box p, .short-box p, .add-box p { color: var(--text-muted); }
+.quiet-link { display: inline-block; margin-top: 14px; color: var(--blue); font-weight: 700; }
+.short-empty { background: var(--off-white); border-radius: 12px; padding: 18px; }
+.short-item { margin-bottom: 18px; }
+
+.add-box label { display: block; font-weight: 700; margin: 16px 0 6px; color: var(--ink); }
+.add-box input[type="url"], .add-box input[type="text"] {
+  width: 100%; min-height: 48px; border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 10px 12px; font: 500 1rem var(--font-body);
+}
+.add-opt { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; }
+.add-opt input { margin-top: 4px; width: 20px; height: 20px; }
+.add-preview { margin-top: 16px; }
+.add-preview iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
+.add-error { color: #9b1c1c; font-weight: 700; min-height: 1.2em; }
+
+@media (max-width: 700px) {
+  .reel-tile { flex-basis: 72vw; max-width: 280px; }
+  .watch-wrap { padding-top: 8px; }
+  .watch-stage video, .watch-stage iframe { max-height: 46vh; }
+}
