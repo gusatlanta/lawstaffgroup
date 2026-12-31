@@ -276,6 +276,6 @@
     mountInvite();
     mountShortlist();
     mountAdd();
-    bindActions(document);
+    if (!document.getElementById("watchRoot")) bindActions(document);
   });
 })();
